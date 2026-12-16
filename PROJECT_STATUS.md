@@ -22,7 +22,7 @@
 
 ## الروابط المنشورة فعليًا
 - المستودع: https://github.com/mohammedclud1-cell/ismail (main = المشروع كاملًا، gh-pages = الموقع)
-- رابط الموقع (يعمل بعد تفعيل Pages يدويًا): https://mohammedclud1-cell.github.io/ismail/
+- رابط الموقع ✅ منشور ومتحقق منه (16 ديسمبر 2026): https://mohammedclud1-cell.github.io/ismail/ — 11 صفحة تُحمَّل دون أخطاء (`tools/live_test.js`)، وكل الملفات (targets.mind، الفيديو، الخطة PDF) تستجيب 200.
 - بُني الكتاب والخطة والتوثيق وسكربت Google Forms بهذا الرابط (لم تعد مسودة).
 - ⏳ Google Forms: لم يُنشأ بعد.
 
@@ -44,7 +44,7 @@
 - `00_…` إلى `13_…` — المخرجات منظمة؛ **`13_ملفات_التسليم_النهائية`** هو ما يُرفع على Blackboard.
 
 ## الاستكمال (بالترتيب)
-1. **النشر:** ✅ دُفع `site/` إلى `gh-pages`. ⏳ فعّل: Settings ← Pages ← Deploy from branch ← `gh-pages` / `(root)` ← Save. لتحديث الموقع لاحقًا: `git subtree split --prefix site -b gh-pages-new && git push -f origin gh-pages-new:gh-pages`.
+1. **النشر:** ✅ منشور (فعّل GitHub Pages نفسه تلقائيًا عند دفع فرع `gh-pages`). لتحديث الموقع لاحقًا: `git subtree split --prefix site -b gh-pages-new && git push -f origin gh-pages-new:gh-pages`.
 2. **Google Forms:** اتبع `02_الاختبار_التشخيصي/خطوات_Google_Forms.md` (مع SITE_URL = رابط النشر).
 3. **صور الكتاب المدرسي:** ضع 1–3 لقطات من صفحات الدرس في `book_pages/` (png/jpg).
 4. **إعادة البناء:**
