@@ -21,7 +21,10 @@
 | 15 التحكيم الذاتي (37.5/40 حاليًا ← 40/40 بعد الخطوات اليدوية) | ✅ |
 
 ## الروابط المنشورة فعليًا
-- **لا يوجد بعد.** الموقع غير منشور؛ كل الروابط في الكتاب والخطة والتوثيق مؤقتة (`example.invalid` / «[يُضاف بعد النشر]»)، واسم ملف الكتاب ينتهي بـ `_DRAFT`.
+- المستودع: https://github.com/mohammedclud1-cell/ismail (main = المشروع كاملًا، gh-pages = الموقع)
+- رابط الموقع (يعمل بعد تفعيل Pages يدويًا): https://mohammedclud1-cell.github.io/ismail/
+- بُني الكتاب والخطة والتوثيق وسكربت Google Forms بهذا الرابط (لم تعد مسودة).
+- ⏳ Google Forms: لم يُنشأ بعد.
 
 ## القرارات الرئيسة
 - الثيم: تراث الغوص على اللؤلؤ (دانة، الطوّاش، الهِير، البوم). الألوان والخطوط في `08_.../دليل_الهوية_البصرية.md`.
@@ -41,12 +44,12 @@
 - `00_…` إلى `13_…` — المخرجات منظمة؛ **`13_ملفات_التسليم_النهائية`** هو ما يُرفع على Blackboard.
 
 ## الاستكمال (بالترتيب)
-1. **النشر:** ادفع محتوى `site/` إلى فرع `gh-pages` في مستودع GitHub، ثم فعّل Settings ← Pages ← Deploy from branch ← `gh-pages` / root، وانتظر ظهور الرابط `https://USER.github.io/REPO/`.
+1. **النشر:** ✅ دُفع `site/` إلى `gh-pages`. ⏳ فعّل: Settings ← Pages ← Deploy from branch ← `gh-pages` / `(root)` ← Save. لتحديث الموقع لاحقًا: `git subtree split --prefix site -b gh-pages-new && git push -f origin gh-pages-new:gh-pages`.
 2. **Google Forms:** اتبع `02_الاختبار_التشخيصي/خطوات_Google_Forms.md` (مع SITE_URL = رابط النشر).
 3. **صور الكتاب المدرسي:** ضع 1–3 لقطات من صفحات الدرس في `book_pages/` (png/jpg).
 4. **إعادة البناء:**
    ```bash
-   GFORM_URL="https://docs.google.com/forms/…" ./build_all.sh https://USER.github.io/REPO/
+   GFORM_URL="https://docs.google.com/forms/…" ./build_all.sh https://mohammedclud1-cell.github.io/ismail/
    ```
    ثم شغّل EPUBCheck (`java -jar epubcheck.jar dist/*.epub`) وانشر `site/` مرة أخرى (ليتحدث lesson-plan.pdf).
 5. **اختبارات يدوية:** الواقع المعزز على جوال حقيقي، والكتاب في Calibre (اللغة: Arabic) وعلى https://drhussein.net/epub/ .

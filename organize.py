@@ -263,6 +263,7 @@ CP(os.path.join(ROOT, "assets_build/cover.png"), 8, "الغلاف.png")
 CP(os.path.join(ROOT, "site/assets/css/theme.css"), 8)
 
 # ================= 09 / 10 / 11 =================
+for f in glob.glob(os.path.join(D[K[9]], "*.epub")): os.remove(f)
 if EPUB: CP(EPUB, 9)
 W(9, "تعليمات_المعاينة.md", f"""
 # الكتاب الإلكتروني

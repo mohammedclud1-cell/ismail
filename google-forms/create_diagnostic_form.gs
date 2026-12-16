@@ -4,7 +4,7 @@
  * الخطوات: script.google.com ← مشروع جديد ← الصق هذا الكود ← عدّل SITE_URL ← اختر createDiagnosticForm ← تشغيل ← امنح الأذونات.
  * سيظهر في السجل (Execution log) رابط النموذج للتلاميذ ورابط التحرير.
  */
-const SITE_URL = 'https://ضع-رابط-موقعك-هنا/'; // مثال: https://USERNAME.github.io/dana-matter/  (لصور الأسئلة وروابط المسارات)
+const SITE_URL = 'https://mohammedclud1-cell.github.io/ismail/'; // مثال: https://USERNAME.github.io/dana-matter/  (لصور الأسئلة وروابط المسارات)
 const QUESTIONS = [
  {
   "n": 1,
