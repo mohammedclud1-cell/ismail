@@ -38,7 +38,8 @@
     <div id="dana"></div>
     <div class="card sand">
       <h2>🎯 هدفي في هذا النشاط</h2>
-      <p>أن <b>أقارن</b> بين أزواج من الأجسام من حيث <b>الكتلة</b> و<b>الحجم</b> مستعينًا بقراءات الميزان ذي الكفتين والمخبار المدرّج، وأن <b>أستنتج</b> هل الجسم الأكبر حجمًا هو دائمًا الأكبر كتلة — بدقة لا تقل عن <b>4 مقارنات صحيحة من 5</b> خلال <b>25 دقيقة</b>.</p>
+      <p>أن <b>أقارن</b> بين أزواج من الأجسام من حيث <b>الكتلة</b> و<b>الحجم</b> مستعينًا بقراءات الميزان ذي الكفتين والمخبار المدرّج — مقارنة صحيحة في <b>4 أزواج على الأقل من 5</b> خلال <b>25 دقيقة</b>.</p>
+      <p class="mini">هذه هي المرحلة 2 من نشاط الهدف. إن لم تدخل بعدُ <b>دكان الطوّاش 360°</b> لتسجّل توقعاتك، ابدأ منه: <a class="btn ghost small" href="../goal360/">🛖 دكان الطوّاش 360°</a></p>
     </div>
     <div class="grid2">
       <div class="card">
@@ -53,7 +54,7 @@
       <div class="card">
         <h3>🧭 خطوات النشاط (توقّع ← لاحظ ← فسّر)</h3>
         <ol>
-          <li><b>توقّع:</b> في كل مهمة، اختر أيّ الجسمين أكبر كتلة وأيّهما أكبر حجمًا.</li>
+          <li><b>توقّع:</b> في كل مهمة، اختر أيّ الجسمين أكبر كتلة وأيّهما أكبر حجمًا (تظهر توقعاتك من دكان الطوّاش 360° جاهزة، ويمكنك تغييرها).</li>
           <li><b>لاحظ:</b> وجّه الكاميرا إلى البطاقتين معًا؛ سيظهر كل جسم ثلاثي الأبعاد مع ميزانه ومخباره.</li>
           <li><b>فسّر:</b> سجّل النتيجة في الجدول، وقارنها بتوقعك.</li>
           <li>بعد 5 مهام أجب عن سؤال «ماذا اكتشفت؟» ثم انتقل إلى التقييم.</li>
@@ -162,6 +163,8 @@
     showInstruments();
     $('scanhint').classList.toggle('on', step === 'observe' && !(visible.has(a) && visible.has(b)) && !fallback);
     if (step === 'predict') {
+      const sp = (DANA.store.get().goal360_pred || [])[m];
+      if (sp && sp.m && sp.v && !pred.pm && !pred.pv) pred = { pm: sp.m, pv: sp.v, from360: true };
       $('ovbox').innerHTML = `<p class="bigq">1️⃣ توقّع: قارن بين «${nm(a)}» و«${nm(b)}»</p>
         <p>أيهما <b>أكبر كتلة</b> (أثقل)؟</p><div class="seg" id="pm"><button class="btn ghost small" data-v="${a}">${nm(a)}</button><button class="btn ghost small" data-v="${b}">${nm(b)}</button></div>
         <p>أيهما <b>أكبر حجمًا</b> (يشغل حيزًا أكبر)؟</p><div class="seg" id="pv"><button class="btn ghost small" data-v="${a}">${nm(a)}</button><button class="btn ghost small" data-v="${b}">${nm(b)}</button></div>
@@ -170,6 +173,8 @@
         pred[k] = btn.dataset.v; $(k).querySelectorAll('button').forEach(x => x.className = 'btn small ' + (x === btn ? '' : 'ghost'));
         $('toObs').disabled = !(pred.pm && pred.pv); DANA.sfx.pop();
       }));
+      ['pm', 'pv'].forEach(k => { if (pred[k]) $(k).querySelectorAll('button').forEach(x => x.className = 'btn small ' + (x.dataset.v === pred[k] ? '' : 'ghost')); });
+      if (pred.pm && pred.pv) { $('toObs').disabled = false; if (pred.from360) $('toObs').insertAdjacentHTML('beforebegin', '<span class="mini">🛖 توقعك من دكان الطوّاش 360° — </span>'); }
       $('toObs').onclick = () => { step = 'observe'; render(); };
     } else if (step === 'observe') {
       const both = visible.has(a) && visible.has(b);

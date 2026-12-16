@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>دكان الطوّاش 360° — نشاط الهدف (التوقّع) | دانة وبحر المادة</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<script src="../assets/vendor/aframe-v1.5.0.min.js"></script>
+<style>
+  body{overflow:hidden}
+  a-scene{position:fixed!important;inset:0}
+  #hud{position:fixed;top:0;inset-inline:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:linear-gradient(180deg,rgba(11,60,93,.85),rgba(11,60,93,0));color:#fff;pointer-events:none}
+  #hud > *{pointer-events:auto}
+  #hud a{color:#fff;text-decoration:none;font-family:var(--font-title);font-weight:800}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:700}
+  .chip.on{background:var(--gold);color:var(--deep)}
+  #panel{position:fixed;bottom:0;inset-inline:0;z-index:10;max-height:56vh;overflow:auto;background:rgba(255,251,242,.97);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.25);padding:12px 16px;transition:transform .3s}
+  #panel.min{transform:translateY(calc(100% - 52px))}
+  #panel .handle{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+  #panel h3{margin:0}
+  .mini{font-size:.9rem;color:#47657a}
+  #intro{position:fixed;inset:0;z-index:20;background:rgba(11,60,93,.92);color:#fff;display:grid;place-items:center;padding:16px;overflow:auto}
+  #intro .card{color:var(--ink);max-width:660px}
+  table.pred{width:100%;border-collapse:collapse;font-size:.95rem}
+  table.pred td,table.pred th{border:1px solid var(--foam);padding:5px;text-align:center}
+  table.pred select{font:inherit;padding:4px;border-radius:8px;border:2px solid var(--lagoon)}
+</style>
+</head>
+<body>
+<div id="intro"><div class="card">
+  <span class="pill">نشاط الهدف — المرحلة 1 من 2: «توقّع» (5 دقائق)</span>
+  <h1>🛖 دكان الطوّاش 360°</h1>
+  <div id="dana"></div>
+  <p><b>الهدف:</b> أن <b>تقارن</b> بين أزواج من الأجسام من حيث <b>الكتلة</b> و<b>الحجم</b>.</p>
+  <p>أنت الآن داخل دكان الطوّاش في سوق المحرّق قديمًا. على رفوف الدكان <b>أربعة أجسام</b>. انظر حولك، واضغط كل جسم لتراه عن قرب، ثم <b>توقّع</b> بعينيك فقط: أي الجسمين <b>أكبر حجمًا</b>؟ وأيهما <b>أكبر كتلة</b>؟ بعد ذلك ستقيسها في «ميزان الطوّاش السحري» بالواقع المعزز.</p>
+  <p class="mini">🖱️ على الحاسوب: اسحب الشاشة بالفأرة لتنظر حولك، واضغط على الأجسام.<br>📱 على الجوال: حرّك جوالك أو اسحب بإصبعك. 🥽 زر النظارة أسفل اليمين لوضع الواقع الافتراضي (انظر إلى الجسم ثانية ونصفًا لتختاره).</p>
+  <button class="btn coral" id="go">ادخل الدكان 🛖</button>
+</div></div>
+
+<div id="hud"><a href="../">🐚 دانة وبحر المادة</a>
+  <div class="chips" id="chips"></div></div>
+
+<div id="panel"><div class="handle" id="handle"><h3 id="ptitle">التعليمات</h3><button class="btn ghost small" id="tog" aria-label="تصغير">▾</button></div><div id="pbody"></div></div>
+
+<a-scene renderer="colorManagement:true;antialias:true" background="color:#3b2a1d"
+  vr-mode-ui="enabled:true" loading-screen="dotsColor:#E8B53A;backgroundColor:#0B3C5D" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+  <a-entity light="type: ambient; color: #ffe8c4; intensity: 0.8"></a-entity>
+  <a-entity light="type: point; color: #ffd28a; intensity: 1.2; distance: 12" position="0 3 0"></a-entity>
+
+  <a-entity id="rig">
+    <a-entity camera look-controls="reverseMouseDrag:false; magicWindowTrackingEnabled:true" position="0 1.6 0" wasd-controls="enabled:false">
+      <a-entity cursor="fuse:true; fuseTimeout:1500" raycaster="objects: .clickable; far: 20" position="0 0 -1"
+        geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02" material="color:#E8B53A; shader:flat" visible="false" id="gaze"></a-entity>
+    </a-entity>
+  </a-entity>
+
+  <!-- الدكان: أرضية وجدران خشبية وسقف من جذوع النخل -->
+  <a-plane width="12" height="12" rotation="-90 0 0" color="#c9a777"></a-plane>
+  <a-cylinder radius="5" height="4" open-ended="true" material="side: back; color: #e9d3a6" position="0 2 0"></a-cylinder>
+  <a-circle radius="5" rotation="90 0 0" position="0 4 0" color="#8A5A3B"></a-circle>
+  <a-entity id="beams"></a-entity>
+  <a-plane class="arlabel" position="0 3.3 -4.2" width="3.4" height="0.7" data-text="دكان الطوّاش — توقّع قبل أن تقيس" data-size="60" data-bg="#0B3C5D" data-fg="#FFFBF2"></a-plane>
+  <!-- طاولات العرض في الاتجاهات الأربعة -->
+  <a-entity id="tables"></a-entity>
+</a-scene>
+
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/data.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const D = window.DANA_DATA;
+  const OBJ = Object.fromEntries(D.ar_objects.map(o => [o.id, o]));
+  const MIS = D.ar_missions;
+  const seen = new Set();
+  const LOOK = { balloon: 'منفوخ وكبير جدًا، يملأ حضنك.', sponge: 'متوسط الحجم، فيه ثقوب كثيرة.', stone: 'حجر رمادي متوسط الحجم.', iron: 'كرة صغيرة لامعة بحجم حبة الليمون.' };
+  const DIRS = [[0, -3, 0], [3, 0, -90], [0, 3, 180], [-3, 0, 90]];
+
+  function paint(el, text) {
+    const size = +(el.dataset.size || 48), bg = el.dataset.bg || 'rgba(11,60,93,0.85)', fg = el.dataset.fg || '#FFFBF2';
+    const w = el.getAttribute('width') || 1, h = el.getAttribute('height') || 0.4;
+    const c = document.createElement('canvas'); c.width = 1024; c.height = Math.round(1024 * h / w);
+    const g = c.getContext('2d');
+    g.fillStyle = bg; g.beginPath(); g.roundRect ? g.roundRect(0, 0, c.width, c.height, 40) : g.rect(0, 0, c.width, c.height); g.fill();
+    g.direction = 'rtl'; g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
+    let fs = size * 2; g.font = `700 ${fs}px Tajawal, sans-serif`;
+    while (g.measureText(text).width > c.width - 60 && fs > 20) { fs -= 4; g.font = `700 ${fs}px Tajawal, sans-serif`; }
+    g.fillText(text, c.width / 2, c.height / 2);
+    el.setAttribute('material', 'shader: flat; transparent: true; side: double; color: #ffffff');
+    const apply = () => { const m = el.getObject3D('mesh'); if (!m) return; const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; m.material.map = tex; m.material.needsUpdate = true; };
+    el.getObject3D('mesh') ? apply() : el.addEventListener('loaded', apply, { once: true });
+  }
+
+  function shape(o) {
+    // أشكال تقريبية: الحجم الظاهري يتناسب مع الحجم الحقيقي
+    if (o.id === 'balloon') return `<a-sphere radius="0.42" color="${o.color}" position="0 1.45 0"></a-sphere><a-cylinder radius="0.006" height="0.4" color="#fff" position="0 0.88 0"></a-cylinder>`;
+    if (o.id === 'sponge') return `<a-box width="0.36" height="0.22" depth="0.26" color="${o.color}" position="0 1.15 0" material="roughness:1"></a-box>`;
+    if (o.id === 'stone') return `<a-dodecahedron radius="0.17" color="${o.color}" position="0 1.2 0"></a-dodecahedron>`;
+    return `<a-sphere radius="0.085" color="${o.color}" metalness="0.8" roughness="0.3" position="0 1.1 0"></a-sphere>`;
+  }
+
+  function build() {
+    const t = $('tables');
+    D.ar_objects.forEach((o, i) => {
+      const [x, z, ry] = DIRS[i];
+      const e = document.createElement('a-entity');
+      e.setAttribute('position', `${x} 0 ${z}`); e.setAttribute('rotation', `0 ${ry} 0`);
+      e.innerHTML = `<a-box position="0 0.5 0" width="1.4" height="1" depth="0.8" color="#8A5A3B"></a-box>
+        <a-entity class="clickable obj" data-id="${o.id}" animation__h="property: scale; startEvents: mouseenter; to: 1.12 1.12 1.12; dur: 200" animation__o="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 200">${shape(o)}</a-entity>
+        <a-plane class="arlabel" position="0 2.15 0" width="1.6" height="0.38" data-text="${o.name} — اضغطني" data-size="44"></a-plane>`;
+      t.appendChild(e);
+    });
+    const b = $('beams');
+    for (let i = -4; i <= 4; i += 1) { const c = document.createElement('a-cylinder'); c.setAttribute('radius', 0.06); c.setAttribute('height', 10); c.setAttribute('rotation', '0 0 90'); c.setAttribute('position', `0 3.9 ${i}`); c.setAttribute('color', '#6b4428'); b.appendChild(c); }
+    document.querySelectorAll('.arlabel').forEach(el => paint(el, el.dataset.text));
+    document.querySelectorAll('.obj').forEach(el => el.addEventListener('click', () => pick(el.dataset.id)));
+  }
+
+  function chips() { $('chips').innerHTML = D.ar_objects.map(o => `<span class="chip ${seen.has(o.id) ? 'on' : ''}">${o.name.split(' ')[0]}</span>`).join(''); }
+  function panel(title, html) { $('ptitle').textContent = title; $('pbody').innerHTML = html; $('panel').classList.remove('min'); }
+  $('handle').onclick = () => $('panel').classList.toggle('min');
+
+  function pick(id) {
+    const o = OBJ[id]; seen.add(id); chips(); DANA.sfx.pop();
+    panel(`👀 ${o.name}`, `<p>${LOOK[id]}</p><p class="mini">لاحظ: نحن الآن <b>نتوقّع بالمظهر فقط</b> — لا نعرف الكتلة الحقيقية بعد.</p>` +
+      (seen.size < 4 ? `<p>بقي ${4 - seen.size} ${seen.size === 3 ? 'جسم' : 'أجسام'}. استدر وابحث عنها 🔄</p>` : `<button class="btn coral" id="toPred">📝 سجّل توقعاتي</button>`));
+    if (seen.size === 4) $('toPred').onclick = predForm;
+  }
+
+  function predForm() {
+    const nm = id => OBJ[id].name;
+    const opt = (a, b) => `<option value="">؟</option><option value="${a}">${nm(a)}</option><option value="${b}">${nm(b)}</option>`;
+    panel('📝 توقّعاتي (قبل القياس)', `<p>لكل زوج: اختر بالمظهر <b>الأكبر حجمًا</b> و<b>الأكبر كتلة</b>.</p>
+      <table class="pred"><tr><th>الزوج</th><th>الأكبر حجمًا</th><th>الأكبر كتلة</th></tr>${MIS.map(([a, b], i) => `<tr><td>${nm(a)} / ${nm(b)}</td><td><select data-i="${i}" data-k="v">${opt(a, b)}</select></td><td><select data-i="${i}" data-k="m">${opt(a, b)}</select></td></tr>`).join('')}</table>
+      <div class="fb" id="fb"></div><p class="center"><button class="btn" id="save">حفظ التوقعات ✔️</button></p>`);
+    $('save').onclick = save;
+  }
+
+  function save() {
+    const pred = MIS.map(() => ({}));
+    let empty = 0;
+    document.querySelectorAll('table.pred select').forEach(s => { if (!s.value) empty++; pred[+s.dataset.i][s.dataset.k] = s.value; });
+    if (empty) { const f = $('fb'); f.className = 'fb hint show'; f.innerHTML = `💡 بقي ${empty} من الاختيارات دون إجابة. لا بأس أن تخطئ؛ المهم أن تتوقّع قبل أن تقيس!`; return; }
+    DANA.store.set('goal360_pred', pred); DANA.sfx.ok(); DANA.confetti(40);
+    const same = pred.filter((p, i) => p.v === p.m).length;
+    panel('✅ حُفظت توقعاتك', `<p>توقعت أن <b>الأكبر حجمًا هو نفسه الأكبر كتلة</b> في ${same} من ${MIS.length} أزواج.</p>
+      <p>هل الأكبر دائمًا هو الأثقل؟ لنقِس ونقارن في <b>ميزان الطوّاش السحري</b>! ستظهر توقعاتك بجانب القراءات.</p>
+      <p class="center"><a class="btn coral" href="../goal/">⚖️ إلى ميزان الطوّاش السحري (الواقع المعزز)</a></p>`);
+  }
+
+  const scene = document.querySelector('a-scene');
+  const start = async () => { try { await document.fonts.load('700 40px Tajawal'); } catch (e) {} build(); chips(); };
+  scene.hasLoaded ? start() : scene.addEventListener('loaded', start);
+  scene.addEventListener('enter-vr', () => { $('gaze').setAttribute('visible', true); $('panel').classList.add('min'); });
+  scene.addEventListener('exit-vr', () => $('gaze').setAttribute('visible', false));
+  DANA.danaSays($('dana'), 'في الدكان سنمرّ بثلاث خطوات: <b>توقّع</b> هنا، ثم <b>لاحظ وقارن</b> بالواقع المعزز، ثم <b>فسّر</b>.');
+  $('go').onclick = () => { $('intro').remove(); panel('🗺️ ابحث عن الأجسام الأربعة', '<p>أمامك جسم، وعن يمينك جسم، وخلفك جسم، وعن يسارك جسم. اضغط كل واحد منها.</p>'); };
+  window.__tour = { pick, predForm, save, seen };
+})();
+</script>
+</body>
+</html>
