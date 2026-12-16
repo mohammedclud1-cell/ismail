@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقييم مسار «الأعماق» — دانة وبحر المادة</title>
+<link rel="stylesheet" href="../assets/css/theme.css"></head>
+<body>
+<header class="topbar"><div class="row"><a class="brand" href="../">🐚 دانة وبحر المادة</a><span class="pill high">تقييم مسار «الأعماق»</span></div></header>
+<main class="wrap">
+  <div id="dana"></div>
+  <div id="q"></div>
+  <div class="card foam" id="result" hidden></div>
+  <nav class="nav-paths">
+    <a class="btn ghost small" href="../path1/">🏖️ الساحل</a><a class="btn ghost small" href="../path2/">⚓ الهِير</a>
+    <a class="btn ghost small" href="../path3/">🐠 الأعماق</a><a class="btn ghost small" href="../goal/">🔍 نشاط الهدف</a>
+  </nav>
+</main>
+<footer class="footer">TCIT419 — دانة وبحر المادة</footer>
+<script src="../assets/js/ui.js"></script>
+<script>
+const Q = {"stem": "في المخبار 50 مل من الماء. أسقطنا فيه حجر الغوّاص فغاص وارتفع الماء إلى 80 مل. ثم وضعنا قطعة خشب حجمها 30 مل أيضًا فطفت. أي استنتاج صحيح؟", "img": "", "options": [{"t": "حجم الحجر 80 مل لأن الماء وصل إلى 80.", "ok": false, "fb": "80 مل هو حجم الماء والحجر معًا. لمعرفة حجم الحجر وحده نطرح حجم الماء: 80 − 50."}, {"t": "الخشب يطفو لأنه أصغر حجمًا من الحجر.", "ok": false, "fb": "انتبه: للجسمين الحجم نفسه (30 مل). الفرق في الكتلة لا في الحجم."}, {"t": "حجم الحجر 30 مل، والخشب يطفو لأن كتلته أقل من كتلة حجر له الحجم نفسه.", "ok": true, "fb": "حجم الحجر = 80 − 50 = 30 مل. وللخشب الحجم نفسه، لكن كتلته أقل؛ فمادة الخشب «أخف بالنسبة لحجمها» فيطفو."}, {"t": "الحجر يغوص لأنه أكبر حجمًا من الخشب.", "ok": false, "fb": "الحجمان متساويان. الحجر يغوص لأن كتلته كبيرة بالنسبة لحجمه."}], "hint": "احسب حجم الحجر بالطرح أولًا، ثم قارن: هل الحجمان مختلفان أم متساويان؟", "next": {"href": "../goal/", "label": "🔍 انطلق إلى نشاط الهدف: ميزان الطوّاش"}, "review": {"href": "../path3/", "label": "↩️ راجع أعماق الهِير"}};
+DANA.danaSays(document.getElementById('dana'), 'سؤال واحد فقط! اقرأه جيدًا، ولك أن تحاول أكثر من مرة. بعد كل إجابة سأخبرك <b>لماذا</b>.');
+DANA.mcq(document.getElementById('q'), Q, r => {
+  const box = document.getElementById('result'); box.hidden = false;
+  const rec = DANA.store.get()['assess_high'] || {tries:0};
+  rec.tries++; if (r.correct) rec.passed = true; DANA.store.set('assess_high', rec);
+  box.innerHTML = r.correct
+    ? '<b>جوانب النجاح:</b> وصلت إلى الإجابة الصحيحة' + (r.tries===1 ? ' من المحاولة الأولى 🌟🌟🌟' : (' في المحاولة رقم ' + r.tries + ' 🌟🌟')) + '.<br><b>للتحسين:</b> ' + (r.tries===1 ? 'استمر! جرّب أن تشرح السبب لزميلك.' : 'راجع التغذية الراجعة للبدائل التي اخترتها سابقًا لتتأكد من فهم سبب خطئها.')
+    : '<b>تحتاج إلى تحسين:</b> اقرأ التغذية الراجعة جيدًا ثم حاول مجددًا.' + (r.tries>=2 ? ' يمكنك أيضًا مراجعة النشاط من الزر أدناه.' : '');
+  
+});
+</script>
+</body></html>

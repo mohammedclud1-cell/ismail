@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ميزان الطوّاش السحري — نشاط الهدف (WebAR) | دانة وبحر المادة</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<script src="../assets/vendor/aframe-v1.5.0.min.js"></script>
+<script src="../assets/vendor/mindar-image-aframe.prod.js"></script>
+<style>
+  #home{position:relative;z-index:5;background:var(--pearl);min-height:100vh}
+  body.ar #home{display:none}
+  html:not(.ar-on), html:not(.ar-on) body{overflow:auto!important;height:auto!important;position:static!important}
+  body:not(.ar) a-scene{display:none}
+  #ov{position:fixed;inset-inline:0;bottom:0;z-index:20;display:none;padding:10px}
+  body.ar #ov{display:block}
+  #ov .box{background:rgba(255,251,242,.96);border-radius:20px;box-shadow:0 -6px 24px rgba(0,0,0,.3);padding:10px 14px;max-height:55vh;overflow:auto}
+  #topov{position:fixed;top:0;inset-inline:0;z-index:20;display:none;justify-content:space-between;align-items:center;padding:8px 10px;background:linear-gradient(180deg,rgba(11,60,93,.9),rgba(11,60,93,0));color:#fff}
+  body.ar #topov{display:flex}
+  .scanhint{position:fixed;top:30%;inset-inline:0;z-index:15;text-align:center;color:#fff;font-family:var(--font-title);font-size:1.2rem;text-shadow:0 2px 6px #000;pointer-events:none;display:none}
+  body.ar .scanhint.on{display:block}
+  .scanframe{width:180px;height:250px;margin:10px auto;border:4px dashed #E8B53A;border-radius:18px;animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{transform:scale(1.05);opacity:.7}}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{flex:1;min-width:120px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+  .cmp .o{background:#fff;border-radius:14px;padding:6px 8px;border:2px solid var(--foam);text-align:center;font-weight:700}
+  .found{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#bbb;vertical-align:middle}
+  .found.on{background:var(--ok)}
+  table.t td,table.t th{font-size:.9rem}
+  .bigq{font-family:var(--font-title);font-weight:800;color:var(--deep)}
+</style>
+</head>
+<body>
+<section id="home">
+  <header class="topbar"><div class="row"><a class="brand" href="../">🐚 دانة وبحر المادة</a><span class="pill mid">نشاط الهدف التعليمي — WebAR</span></div></header>
+  <main class="wrap">
+    <h1>🔍 ميزان الطوّاش السحري</h1>
+    <div id="dana"></div>
+    <div class="card sand">
+      <h2>🎯 هدفي في هذا النشاط</h2>
+      <p>أن <b>أقارن</b> بين أزواج من الأجسام من حيث <b>الكتلة</b> و<b>الحجم</b> مستعينًا بقراءات الميزان ذي الكفتين والمخبار المدرّج، وأن <b>أستنتج</b> هل الجسم الأكبر حجمًا هو دائمًا الأكبر كتلة — بدقة لا تقل عن <b>4 مقارنات صحيحة من 5</b> خلال <b>25 دقيقة</b>.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>🧰 ماذا أحتاج؟</h3>
+        <ol>
+          <li>جوال أو جهاز لوحي فيه كاميرا (متصفح Chrome أو Safari).</li>
+          <li><b>بطاقات الواقع المعزز الأربع</b>: اطبعها، أو افتحها على شاشة الحاسوب.</li>
+          <li>زميل: أحدنا «حامل البطاقات» والآخر «الباحث»، ثم نتبادل.</li>
+        </ol>
+        <a class="btn ghost small" href="../markers/" target="_blank">🃏 افتح بطاقات الواقع المعزز</a>
+      </div>
+      <div class="card">
+        <h3>🧭 خطوات النشاط (توقّع ← لاحظ ← فسّر)</h3>
+        <ol>
+          <li><b>توقّع:</b> في كل مهمة، اختر أيّ الجسمين أكبر كتلة وأيّهما أكبر حجمًا.</li>
+          <li><b>لاحظ:</b> وجّه الكاميرا إلى البطاقتين معًا؛ سيظهر كل جسم ثلاثي الأبعاد مع ميزانه ومخباره.</li>
+          <li><b>فسّر:</b> سجّل النتيجة في الجدول، وقارنها بتوقعك.</li>
+          <li>بعد 5 مهام أجب عن سؤال «ماذا اكتشفت؟» ثم انتقل إلى التقييم.</li>
+        </ol>
+      </div>
+    </div>
+    <details class="card"><summary><b>👩‍🏫 دوري ودور المعلم</b></summary>
+      <p><b>أنا (التلميذ):</b> أتوقع وأسجل توقعي • أوجّه الكاميرا وألاحظ القراءات • أسجل النتائج وأقارنها بتوقعي • أناقش زميلي وأستنتج • أجيب عن سؤال التقييم.</p>
+      <p><b>المعلم:</b> يجهز البطاقات ويختبر الرابط • يوزعنا في ثنائيات • يسأل: «هل الأكبر دائمًا هو الأثقل؟» • يتابعنا بأسئلة دون أن يعطينا الإجابة • يدير مشاركة ختامية.</p>
+    </details>
+    <p class="center">
+      <button class="btn coral" id="startAR">📷 ابدأ الواقع المعزز</button>
+      <button class="btn ghost small" id="noCam" title="للاستخدام فقط إذا تعذّر تشغيل الكاميرا">لا تعمل الكاميرا؟ وضع احتياطي</button>
+    </p>
+    <p class="center" style="font-size:.85rem;color:#5b7486">🔒 يحتاج النشاط إلى إذن الكاميرا ورابط آمن (https). لا تُحفظ أي صورة ولا تُرسل إلى أي جهة.</p>
+    <nav class="nav-paths"><a class="btn ghost small" href="../path1/">🏖️ الساحل</a><a class="btn ghost small" href="../path2/">⚓ الهِير</a><a class="btn ghost small" href="../path3/">🐠 الأعماق</a><a class="btn ghost small" href="../assess/goal.html">📝 تقييم الهدف</a></nav>
+  </main>
+</section>
+
+<div id="topov"><b>⚖️ ميزان الطوّاش</b><span id="mcount"></span><button class="btn ghost small" id="stopAR">✖ إنهاء</button></div>
+<div class="scanhint" id="scanhint"><div class="scanframe"></div>وجّه الكاميرا إلى البطاقتين</div>
+<div id="ov"><div class="box" id="ovbox"></div></div>
+
+<a-scene id="scene" mindar-image="imageTargetSrc: targets.mind; maxTrack: 2; autoStart: false; uiLoading: yes; uiScanning: no; uiError: yes; filterMinCF: 0.0001; filterBeta: 0.001"
+  color-space="sRGB" renderer="colorManagement: true; antialias: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+  <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+  <a-entity light="type: directional; intensity: 0.8" position="0 1 1"></a-entity>
+  <a-entity id="targets"></a-entity>
+</a-scene>
+
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/data.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const D = window.DANA_DATA, OBJ = Object.fromEntries(D.ar_objects.map(o => [o.id, o])), ORDER = D.ar_objects.map(o => o.id);
+  const MIS = D.ar_missions;
+  let m = 0, step = 'predict', pred = {}, firstTry = true, correctCount = 0, errors = 0, fallback = false;
+  const visible = new Set();
+  DANA.danaSays($('dana'), 'الطوّاش يقول: «لا تحكم على الأشياء بأحجامها!» هل هذا صحيح؟ <b>توقّع</b> ثم <b>لاحظ</b> بالواقع المعزز ثم <b>فسّر</b>.');
+
+  // ---------- لوحات نصية عربية على هيئة صور (canvas) ----------
+  function labelTex(text, opt = {}) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = opt.h || 128; const g = c.getContext('2d');
+    g.fillStyle = opt.bg || 'rgba(11,60,93,0.9)'; g.beginPath(); (g.roundRect ? g.roundRect(0, 0, c.width, c.height, 28) : g.rect(0, 0, c.width, c.height)); g.fill();
+    g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = opt.fg || '#FFFBF2';
+    let fs = opt.fs || 60; g.font = `700 ${fs}px Tajawal, sans-serif`;
+    while (g.measureText(text).width > c.width - 30 && fs > 18) { fs -= 3; g.font = `700 ${fs}px Tajawal, sans-serif`; }
+    g.fillText(text, c.width / 2, c.height / 2 + 4); return c;
+  }
+  function setPlane(el, canvas) {
+    const apply = () => { const mesh = el.getObject3D('mesh'); if (!mesh) return; const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; mesh.material.map = t; mesh.material.transparent = true; mesh.material.needsUpdate = true; };
+    el.getObject3D('mesh') ? apply() : el.addEventListener('loaded', apply, { once: true });
+  }
+
+  // ---------- النماذج ثلاثية الأبعاد لكل بطاقة ----------
+  const MODEL = {
+    balloon: `<a-sphere radius="0.2" scale="1 1.25 1" color="#FF7A59" position="0 0.05 0.35" animation="property: position; dir: alternate; loop: true; dur: 1400; to: 0 0.1 0.38"></a-sphere><a-cylinder radius="0.006" height="0.3" color="#16324A" position="0 -0.3 0.3"></a-cylinder>`,
+    sponge: `<a-box width="0.42" height="0.24" depth="0.3" color="#E8B53A" position="0 0 0.15" roughness="1"></a-box>`,
+    stone: `<a-dodecahedron radius="0.19" color="#7d8790" position="0 0 0.18" roughness="1"></a-dodecahedron>`,
+    iron: `<a-sphere radius="0.09" color="#5a6b78" metalness="0.9" roughness="0.25" position="0 0 0.1"></a-sphere>`,
+  };
+  function buildTargets() {
+    const root = $('targets');
+    ORDER.forEach((id, i) => {
+      const o = OBJ[id], h = Math.max(0.02, o.vol / 2000 * 0.6);
+      const t = document.createElement('a-entity');
+      t.setAttribute('mindar-image-target', `targetIndex: ${i}`); t.id = 't_' + id;
+      t.innerHTML = `
+        <a-plane position="0 0.62 0.02" width="0.95" height="0.24" material="shader: flat; transparent: true" class="nm"></a-plane>
+        ${MODEL[id]}
+        <a-entity class="inst" visible="false">
+          <!-- المخبار -->
+          <a-cylinder position="0.42 -0.05 0.36" radius="0.07" height="0.66" color="#e8fbff" opacity="0.35" transparent="true"></a-cylinder>
+          <a-cylinder position="0.42 ${-0.37 + h / 2} 0.36" radius="0.064" height="${h}" color="#4FB3BF" opacity="0.85" animation="property: scale; from: 1 0.01 1; to: 1 1 1; dur: 900; startEvents: show"></a-cylinder>
+          <a-plane class="vl" position="0.42 0.36 0.4" width="0.42" height="0.11" material="shader: flat; transparent: true"></a-plane>
+          <!-- قراءة الميزان -->
+          <a-box position="-0.42 -0.33 0.05" width="0.34" height="0.04" depth="0.2" color="#8A5A3B"></a-box>
+          <a-plane class="ml" position="-0.42 -0.2 0.2" width="0.42" height="0.11" material="shader: flat; transparent: true"></a-plane>
+        </a-entity>`;
+      root.appendChild(t);
+      t.addEventListener('loaded', () => {
+        setPlane(t.querySelector('.nm'), labelTex(o.name, { fs: 64 }));
+        setPlane(t.querySelector('.vl'), labelTex(`🧪 ${o.vol} مل`, { bg: 'rgba(255,251,242,.95)', fg: '#0B3C5D', fs: 64 }));
+        setPlane(t.querySelector('.ml'), labelTex(`⚖️ ${o.mass} جم`, { bg: 'rgba(232,181,58,.95)', fg: '#0B3C5D', fs: 64 }));
+      });
+      t.addEventListener('targetFound', () => { visible.add(id); onSeen(); });
+      t.addEventListener('targetLost', () => { visible.delete(id); onSeen(); });
+    });
+  }
+  function showInstruments() {
+    const [a, b] = MIS[m];
+    ORDER.forEach(id => {
+      const inst = document.querySelector(`#t_${id} .inst`); if (!inst) return;
+      const on = step !== 'predict' && (id === a || id === b);
+      inst.setAttribute('visible', on);
+      if (on) inst.querySelectorAll('[animation]').forEach(e => e.emit('show'));
+    });
+  }
+
+  // ---------- مسار المهمة: توقّع ← لاحظ ← فسّر ----------
+  const nm = id => OBJ[id].name;
+  function render() {
+    const [a, b] = MIS[m]; $('mcount').textContent = `المهمة ${m + 1} من ${MIS.length}`;
+    showInstruments();
+    $('scanhint').classList.toggle('on', step === 'observe' && !(visible.has(a) && visible.has(b)) && !fallback);
+    if (step === 'predict') {
+      $('ovbox').innerHTML = `<p class="bigq">1️⃣ توقّع: قارن بين «${nm(a)}» و«${nm(b)}»</p>
+        <p>أيهما <b>أكبر كتلة</b> (أثقل)؟</p><div class="seg" id="pm"><button class="btn ghost small" data-v="${a}">${nm(a)}</button><button class="btn ghost small" data-v="${b}">${nm(b)}</button></div>
+        <p>أيهما <b>أكبر حجمًا</b> (يشغل حيزًا أكبر)؟</p><div class="seg" id="pv"><button class="btn ghost small" data-v="${a}">${nm(a)}</button><button class="btn ghost small" data-v="${b}">${nm(b)}</button></div>
+        <p class="center"><button class="btn coral" id="toObs" disabled>2️⃣ لاحظ بالكاميرا ←</button></p>`;
+      ['pm', 'pv'].forEach(k => $(k).querySelectorAll('button').forEach(btn => btn.onclick = () => {
+        pred[k] = btn.dataset.v; $(k).querySelectorAll('button').forEach(x => x.className = 'btn small ' + (x === btn ? '' : 'ghost'));
+        $('toObs').disabled = !(pred.pm && pred.pv); DANA.sfx.pop();
+      }));
+      $('toObs').onclick = () => { step = 'observe'; render(); };
+    } else if (step === 'observe') {
+      const both = visible.has(a) && visible.has(b);
+      const pick = fallback ? `<p class="mini">وضع احتياطي: اضغط البطاقتين لإظهار القراءات.</p><div class="seg">${[a, b].map(id => `<button class="btn ghost small fb-card" data-id="${id}">🃏 ${nm(id)} <span class="found ${visible.has(id) ? 'on' : ''}"></span></button>`).join('')}</div>` : '';
+      $('ovbox').innerHTML = `<p class="bigq">2️⃣ لاحظ</p>
+        <p>وجّه الكاميرا إلى البطاقتين: <span class="found ${visible.has(a) ? 'on' : ''}"></span> ${nm(a)} &nbsp; <span class="found ${visible.has(b) ? 'on' : ''}"></span> ${nm(b)}</p>${pick}
+        ${both ? compare(a, b) : '<p class="mini">💡 أبعد الجهاز قليلًا ليرى البطاقتين، وتأكد من الإضاءة الجيدة.</p>'}
+        ${both ? '<p class="center"><button class="btn coral" id="toExp">3️⃣ فسّر وسجّل ←</button></p>' : ''}`;
+      document.querySelectorAll('.fb-card').forEach(x => x.onclick = () => { visible.has(x.dataset.id) ? visible.delete(x.dataset.id) : visible.add(x.dataset.id); render(); });
+      if (both) $('toExp').onclick = () => { step = 'explain'; firstTry = true; errors = 0; render(); };
+    } else if (step === 'explain') {
+      $('ovbox').innerHTML = `<p class="bigq">3️⃣ فسّر وسجّل</p>${compare(a, b)}
+        <table class="t"><tr><th>السؤال</th><th>إجابتي</th></tr>
+        <tr><td>الأكبر كتلة</td><td><select id="rm"><option value="">اختر</option><option value="${a}">${nm(a)}</option><option value="${b}">${nm(b)}</option></select></td></tr>
+        <tr><td>الأكبر حجمًا</td><td><select id="rv"><option value="">اختر</option><option value="${a}">${nm(a)}</option><option value="${b}">${nm(b)}</option></select></td></tr>
+        <tr><td>هل الأكبر حجمًا هو الأكبر كتلة؟</td><td><select id="rs"><option value="">اختر</option><option value="y">نعم، الجسم نفسه</option><option value="n">لا، جسمان مختلفان</option></select></td></tr></table>
+        <div id="efb"></div><p class="center"><button class="btn" id="chk">تحقق ✔️</button></p>`;
+      $('chk').onclick = check;
+    } else if (step === 'synth') {
+      $('scanhint').classList.remove('on');
+      $('ovbox').innerHTML = `<p class="bigq">🧠 ماذا اكتشفت؟</p><p>أصبت <b>${correctCount}</b> من ${MIS.length} مقارنات من المحاولة الأولى ${correctCount >= 4 ? '🌟 حققت الهدف!' : '— راجع التغذية الراجعة وحاول مجددًا.'}</p>
+        <p>في المقارنات الخمس: هل كان الجسم الأكبر حجمًا هو الأكبر كتلة دائمًا؟</p>
+        <div class="opts"><button class="opt" data-a="0">نعم، دائمًا الأكبر حجمًا أثقل</button><button class="opt" data-a="1">لا، الأكبر حجمًا ليس بالضرورة الأكبر كتلة</button></div><div id="sfb"></div>`;
+      document.querySelectorAll('#ovbox .opt').forEach(o => o.onclick = () => {
+        if (o.dataset.a === '1') { o.classList.add('right'); DANA.sfx.ok(); DANA.confetti();
+          $('sfb').innerHTML = `<div class="fb ok show">✔️ استنتاج العالِم! البالون (2000 مل) أكبر حجمًا من كرة الحديد (50 مل) لكنه أخف بكثير (5 جم مقابل 390 جم). <b>الكتلة والحجم صفتان مختلفتان</b> نقيس كلًّا منهما بأداة خاصة.</div>
+          <p class="center"><a class="btn gold" href="../assess/goal.html">📝 تقييم الهدف التعليمي</a> ${correctCount < 4 ? '<button class="btn ghost small" id="again">🔁 أعد المهام</button>' : ''}</p>`;
+          DANA.store.set('goal_activity', { correct: correctCount, total: MIS.length, at: new Date().toISOString() });
+          const ag = $('again'); if (ag) ag.onclick = () => { m = 0; correctCount = 0; step = 'predict'; pred = {}; render(); };
+        } else { o.classList.add('wrong'); DANA.sfx.no(); $('sfb').innerHTML = '<div class="fb no show">تذكّر المهمة الأولى: البالون وكرة الحديد. أيهما أكبر حجمًا؟ وأيهما أثقل؟</div>'; }
+      });
+    }
+  }
+  function compare(a, b) {
+    const A = OBJ[a], B = OBJ[b], tilt = A.mass > B.mass ? -10 : 10;
+    return `<div class="cmp"><div class="o">${A.name}<br>⚖️ ${A.mass} جم<br>🧪 ${A.vol} مل</div><div class="o">${B.name}<br>⚖️ ${B.mass} جم<br>🧪 ${B.vol} مل</div></div>
+      <svg viewBox="0 -18 300 88" style="width:100%;max-width:360px;display:block;margin:auto" aria-hidden="true"><rect x="146" y="20" width="8" height="45" fill="#8A5A3B"/>
+      <g transform="rotate(${-tilt} 150 20)"><rect x="40" y="16" width="220" height="7" rx="3" fill="#0B3C5D"/><text x="250" y="12" font-size="12" text-anchor="middle">${A.name}</text><text x="50" y="12" font-size="12" text-anchor="middle">${B.name}</text></g></svg>`;
+  }
+  function check() {
+    const [a, b] = MIS[m], A = OBJ[a], B = OBJ[b];
+    const heavy = A.mass > B.mass ? a : b, big = A.vol > B.vol ? a : b, same = heavy === big ? 'y' : 'n';
+    const rm = $('rm').value, rv = $('rv').value, rs = $('rs').value;
+    if (!rm || !rv || !rs) { $('efb').innerHTML = '<div class="fb hint show">أكمل الإجابات الثلاث أولًا.</div>'; return; }
+    const ok = rm === heavy && rv === big && rs === same;
+    if (ok) {
+      if (firstTry) correctCount++;
+      DANA.sfx.ok();
+      const predNote = (pred.pm === heavy && pred.pv === big) ? 'وتوقعك كان صحيحًا أيضًا! 🎯' : `قارن بتوقعك: توقعت أن «${nm(pred.pm)}» أكبر كتلة و«${nm(pred.pv)}» أكبر حجمًا. ${pred.pm !== heavy ? 'الملاحظة غيّرت توقعك عن الكتلة — هكذا يفكر العلماء!' : ''}`;
+      $('efb').innerHTML = `<div class="fb ok show">✔️ «${nm(heavy)}» أكبر كتلة (${OBJ[heavy].mass} جم)، و«${nm(big)}» أكبر حجمًا (${OBJ[big].vol} مل). ${same === 'n' ? 'لاحظ: الأكبر حجمًا <b>ليس</b> هو الأكبر كتلة!' : 'هنا الأكبر حجمًا هو الأكبر كتلة — لكن هل هذا دائمًا؟'}<br>${predNote}</div>`;
+      $('chk').outerHTML = `<button class="btn gold" id="nx">${m < MIS.length - 1 ? 'المهمة التالية ←' : 'ماذا اكتشفت؟ ←'}</button>`;
+      $('nx').onclick = () => { m++; pred = {}; if (m >= MIS.length) { m = MIS.length - 1; step = 'synth'; } else step = 'predict'; render(); };
+    } else {
+      firstTry = false; errors++; DANA.sfx.no();
+      const tips = [];
+      if (rm !== heavy) tips.push(`الكتلة: قارن رقمي الميزان (${A.mass} جم و${B.mass} جم). الأكبر رقمًا هو الأثقل.`);
+      if (rv !== big) tips.push(`الحجم: قارن رقمي المخبار (${A.vol} مل و${B.vol} مل).`);
+      if (rs !== same) tips.push('انظر إلى إجابتيك في السطرين الأول والثاني: هل اخترت الجسم نفسه؟');
+      $('efb').innerHTML = `<div class="fb ${errors >= 2 ? 'hint' : 'no'} show">🤔 ${tips.join('<br>')}</div>`;
+    }
+  }
+  function onSeen() { if (step === 'observe') render(); else showInstruments(); }
+
+  // ---------- تشغيل/إيقاف الواقع المعزز ----------
+  const scene = $('scene');
+  const setAR = on => { document.body.classList.toggle('ar', on); document.documentElement.classList.toggle('ar-on', on); };
+  buildTargets();
+  $('startAR').onclick = async () => {
+    setAR(true); fallback = false; render();
+    try { await document.fonts.load('700 40px Tajawal'); } catch (e) {}
+    const go = () => scene.systems['mindar-image-system'].start();
+    scene.hasLoaded ? go() : scene.addEventListener('loaded', go, { once: true });
+  };
+  $('noCam').onclick = () => { fallback = true; setAR(true); render(); };
+  $('stopAR').onclick = () => { try { scene.systems['mindar-image-system'].stop(); } catch (e) {} setAR(false); visible.clear(); };
+  window.__goal = { get visible() { return [...visible]; }, get step() { return step; } }; // لأغراض الاختبار الآلي
+})();
+</script>
+</body>
+</html>

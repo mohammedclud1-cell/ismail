@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص الغوّاص — الاختبار التشخيصي | دانة وبحر المادة</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<style>
+  .progress{height:14px;background:var(--foam);border-radius:999px;overflow:hidden;margin:8px 0}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lagoon),var(--sea));transition:width .3s}
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .depth{font-size:4rem;line-height:1}
+  .route{border-radius:var(--r);padding:16px;margin:8px 0;border:3px dashed #cfe7ea}
+  .route.me{border:4px solid var(--gold);background:#fffaf0}
+  .route h3{margin:0}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="row"><a class="brand" href="../">🐚 دانة وبحر المادة</a><span class="pill">فحص الغوّاص — 20 سؤالًا / 100 درجة</span></div></header>
+<main class="wrap">
+  <section id="intro" class="card sand">
+    <div id="dana"></div>
+    <h2>قبل أن نغوص… فحص الغوّاص!</h2>
+    <p>كل غوّاص على سفينة البوم يُجري فحصًا قبل النزول إلى البحر. أجب عن <b>20 سؤالًا</b> قصيرًا (لكل سؤال <b>5 درجات</b>)، لنعرف أي عمقٍ يناسبك:</p>
+    <ul>
+      <li>🏖️ <b>الساحل</b>: أقل من 25 درجة.</li>
+      <li>⚓ <b>الهِير</b>: من 25 إلى 75 درجة.</li>
+      <li>🐠 <b>الأعماق</b>: أكثر من 75 درجة.</li>
+    </ul>
+    <p>✋ لا تستعجل، واختر إجابة واحدة لكل سؤال. يمكنك الضغط على 🔊 لسماع السؤال.</p>
+    <label>اكتب اسمك (اختياري): <input id="name" style="font:inherit;padding:8px;border-radius:12px;border:2px solid var(--lagoon)"></label>
+    <p><button class="btn coral" id="start">ابدأ الفحص 🤿</button></p>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="qhead"><b id="qnum"></b><span class="pill" id="qdiff"></span></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:flex-start"><button class="speak" id="read" aria-label="استمع إلى السؤال">🔊</button><h3 id="stem" style="flex:1"></h3></div>
+      <div id="img" class="center"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <p style="display:flex;gap:10px;justify-content:space-between">
+      <button class="btn ghost" id="prev">→ السابق</button>
+      <button class="btn" id="next" disabled>التالي ←</button>
+    </p>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card center">
+      <div class="depth" id="depthIcon">🤿</div>
+      <h2 id="scoreTxt"></h2>
+      <p id="msg"></p>
+    </div>
+    <div id="routes"></div>
+    <details class="card"><summary><b>تقرير المهارات (لك وللمعلم)</b></summary><div id="report"></div></details>
+    <p class="center"><button class="btn ghost" id="again">🔁 إعادة الفحص</button></p>
+  </section>
+</main>
+<footer class="footer">TCIT419 — الاختبار التشخيصي للمهارات والمعارف السابقة لدرس «المادة وقياسها»</footer>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/data.js"></script>
+<script>
+(() => {
+  const D = window.DANA_DATA, QS = D.questions;
+  const $ = id => document.getElementById(id);
+  let i = 0, ans = new Array(QS.length).fill(null);
+  DANA.danaSays($('dana'), 'مرحبًا يا غوّاص! أنا <b>دانة</b>. هيا نتأكد أنك مستعد للرحلة.');
+
+  function show() {
+    const q = QS[i];
+    $('qnum').textContent = `السؤال ${i + 1} من ${QS.length}`;
+    $('qdiff').textContent = 'المستوى: ' + q.diff;
+    $('bar').style.width = ((i) / QS.length * 100) + '%';
+    $('stem').textContent = q.stem;
+    $('img').innerHTML = q.img || '';
+    $('opts').innerHTML = q.options.map((o, k) => `<button class="opt ${ans[i] === k ? 'sel' : ''}" data-k="${k}" type="button">${'أبجد'[k]}) ${o}</button>`).join('');
+    $('opts').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      ans[i] = +b.dataset.k; DANA.sfx.pop(); show();
+    });
+    $('prev').disabled = i === 0;
+    $('next').disabled = ans[i] === null;
+    $('next').textContent = i === QS.length - 1 ? 'أنهِ الفحص ✔️' : 'التالي ←';
+  }
+  $('read').onclick = () => { const q = QS[i]; DANA.say(q.stem + '. ' + q.options.join('، ')); };
+  $('start').onclick = () => { $('intro').classList.add('hidden'); $('quiz').classList.remove('hidden'); show(); };
+  $('prev').onclick = () => { if (i > 0) { i--; show(); } };
+  $('next').onclick = () => { if (i < QS.length - 1) { i++; show(); window.scrollTo(0, 0); } else finish(); };
+  $('again').onclick = () => { ans.fill(null); i = 0; $('result').classList.add('hidden'); $('intro').classList.remove('hidden'); };
+
+  function finish() {
+    let score = 0; const bySkill = {};
+    QS.forEach((q, k) => {
+      const ok = ans[k] === q.correct; if (ok) score += q.points;
+      bySkill[q.skill] = bySkill[q.skill] || { ok: 0, n: 0 }; bySkill[q.skill].n++; if (ok) bySkill[q.skill].ok++;
+    });
+    const route = score < 25 ? 'low' : (score <= 75 ? 'mid' : 'high');
+    DANA.store.set('diagnostic', { score, route, name: $('name').value || '', at: new Date().toISOString() });
+    $('quiz').classList.add('hidden'); $('result').classList.remove('hidden');
+    $('scoreTxt').textContent = `درجتك: ${score} من 100`;
+    const icon = { low: '🏖️', mid: '⚓', high: '🐠' }[route];
+    $('depthIcon').textContent = icon;
+    const msgs = {
+      low: 'ممتاز أنك بدأت! سنبدأ رحلتنا من <b>الساحل</b>؛ هناك ستلعب وتكتشف المادة خطوة بخطوة مع دانة.',
+      mid: 'رائع! أنت جاهز للنزول إلى <b>الهِير</b>، حيث مختبر سفينة البوم لقياس الكتلة والحجم.',
+      high: 'مذهل! أنت غوّاص ماهر. انطلق إلى <b>الأعماق</b> لتكتشف أسرارًا جديدة عن الطفو والغوص.'
+    };
+    $('msg').innerHTML = msgs[route];
+    $('routes').innerHTML = D.routes.map(r => `
+      <div class="route ${r.id === route ? 'me' : ''}">
+        <h3>${r.id === route ? '⭐ مسارك المقترح: ' : ''}${r.name}</h3>
+        <p>الدرجة: ${r.range}</p>
+        <a class="btn ${r.id === route ? 'gold' : 'ghost small'}" href="../${r.href}">${r.id === route ? 'ابدأ مسارك الآن 🤿' : 'زيارة المسار'}</a>
+      </div>`).join('');
+    $('report').innerHTML = '<table class="t"><tr><th>المهارة الفرعية</th><th>الصحيح</th><th>الحالة</th></tr>' +
+      Object.keys(bySkill).sort().map(s => {
+        const b = bySkill[s]; const st = b.ok === b.n ? '✅ متقنة' : (b.ok ? '🟡 تحتاج تعزيزًا' : '🔴 فاقد تعليمي');
+        return `<tr><td>${s} — ${D.skills[s]}</td><td>${b.ok} / ${b.n}</td><td>${st}</td></tr>`;
+      }).join('') + '</table>';
+    DANA.sfx.ok(); DANA.confetti();
+    DANA.say(`درجتك ${score} من مئة`);
+  }
+})();
+</script>
+</body>
+</html>

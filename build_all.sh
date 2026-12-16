@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# يعيد بناء كل المخرجات وينظمها في المجلدات 00–13.
+# الاستخدام: [GFORM_URL="رابط نموذج Google"] ./build_all.sh https://USER.github.io/REPO/
+set -e
+cd "$(dirname "$0")"
+BASE="${1:-}"
+TPL="00_تعليمات_المشروع_وقائمة_التحقق/نموذج_خطة_الدرس_الأصلي.docx"
+python3 build_site.py
+python3 tools/build_gas.py "$BASE"
+python3 build_plan.py "$TPL" "$BASE"
+cp docs/خطة_الدرس_*.pdf site/lesson-plan.pdf
+rm -f dist/*.epub
+python3 build_epub.py "$BASE"
+python3 build_docs.py "$BASE"
+python3 organize.py "$BASE"
+(cd 12_التحكيم_الذاتي && pandoc تقرير_التحكيم_الذاتي.md -o تقرير_التحكيم_الذاتي.docx)
+python3 tools/consistency.py | tail -1
+ls -la dist/*.epub docs/*.docx docs/*.pdf

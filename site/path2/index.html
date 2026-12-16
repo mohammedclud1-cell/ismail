@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر سفينة البوم — المسار الثاني | دانة وبحر المادة</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<style>
+  .lab{background:linear-gradient(180deg,#f7efe2,#efe0c4);border:4px solid var(--dhow);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+  .badges{display:flex;gap:8px}
+  .badge{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:#ddd;filter:grayscale(1);opacity:.5;transition:.3s}
+  .badge.on{background:var(--gold);filter:none;opacity:1;transform:scale(1.1)}
+  .mission{background:var(--deep);color:#fff;border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:700}
+  .mission small{display:block;font-weight:400;opacity:.85}
+  .weights{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+  .wt{border:none;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#c9ccd1,#8d939b);color:#16324A;font-weight:800;font-family:var(--font-title);min-width:58px;min-height:48px;cursor:pointer;box-shadow:0 3px 0 #5d636b}
+  .wt.big{min-width:70px;min-height:58px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+  input.num,select{font:inherit;font-size:1.1rem;padding:8px 10px;border-radius:12px;border:3px solid var(--lagoon);width:120px;text-align:center}
+  select{width:auto}
+  .predict{background:#fff;border-radius:14px;padding:8px 12px;border:2px dashed var(--sea)}
+  .cyl-wrap{display:flex;gap:16px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+  .zoom{border:5px solid var(--dhow);border-radius:50%;width:170px;height:170px;overflow:hidden;background:#fff;position:relative}
+  .zoom svg{position:absolute;inset:0}
+  .holdbtn{user-select:none;touch-action:none}
+  .match{display:grid;gap:10px}
+  .mrow{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:8px 10px;border:2px solid var(--foam)}
+  .mrow.ok{border-color:var(--ok);background:#E3F6EC}.mrow.no{border-color:var(--bad);background:#FDECEA}
+  @media (max-width:600px){.mrow{grid-template-columns:1fr 1fr}.mrow .lbl{grid-column:1/-1}}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .tab{flex:1;min-width:110px;border-radius:12px;border:2px solid var(--foam);background:#fff;padding:6px;text-align:center;font-weight:700;font-size:.9rem}
+  .tab.cur{border-color:var(--sea);background:var(--foam)}.tab.done{border-color:var(--ok);background:#E3F6EC}
+  .log{font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="row" style="justify-content:space-between"><a class="brand" href="../">🐚 دانة وبحر المادة</a>
+  <div class="badges" aria-label="شارات المختبر"><span class="badge" title="شارة الميزان">⚖️</span><span class="badge" title="شارة المخبار">🧪</span><span class="badge" title="شارة النوخذة">🧭</span></div></div></header>
+<main class="wrap">
+  <span class="pill mid">المسار الثاني — «الهِير» (من 25 إلى 75 درجة)</span>
+  <h1>⚓ مختبر سفينة البوم</h1>
+  <div class="tabs"><div class="tab">1. ميزان السفينة</div><div class="tab">2. المخبار المدرج</div><div class="tab">3. النوخذة يسأل</div></div>
+  <div id="dana"></div>
+  <section id="stage"></section>
+  <div class="fb" id="fb"></div>
+  <p class="center"><button class="btn gold hidden" id="nextSt">المحطة التالية ←</button></p>
+  <section id="end" class="card sand hidden center">
+    <h2>🏅 حصلت على شارات المختبر الثلاث!</h2>
+    <p><b>الكتلة</b> تُقاس بـ<b>الميزان ذي الكفتين</b> بوحدتي <b>الجرام (جم)</b> و<b>الكيلوجرام (كجم)</b>، و<b>حجم السائل</b> يُقاس بـ<b>المخبار المدرج</b> بوحدتي <b>المللتر (مل)</b> و<b>اللتر (ل)</b>.</p>
+    <div class="row"><a class="btn coral" href="../assess/mid.html">📝 تقييم المسار (سؤال واحد)</a><a class="btn ghost" href="../path3/">🐠 تحدٍّ إضافي: الأعماق</a></div>
+  </section>
+  <details class="card"><summary><b>📋 جدول المختبر (قراءاتي)</b></summary><div id="log" class="log">لا توجد قراءات بعد.</div></details>
+  <details class="card"><summary><b>👩‍🏫 دليل النشاط: دوري ودور المعلم</b></summary>
+    <p><b>أنا (الباحث):</b> أقرأ المهمة ← أتوقّع ← أجرّب في المحاكاة ← أقيس وأقرأ التدريج بالعدسة ← أسجل القراءة مع الوحدة ← أضغط «تحقق».</p>
+    <p><b>معلمي:</b> يذكّرني بخطوات الاستقصاء، ويسألني أسئلة تجعلني أفكر (لماذا مالت الكفة؟ ماذا يعني الخط غير المرقّم؟)، ويساعدني إذا تعثرت في الجمع أو القراءة، ويدير نقاشًا لمقارنة نتائجنا.</p>
+  </details>
+  <nav class="nav-paths"><a class="btn ghost small" href="../diagnostic/">🤿 فحص الغوّاص</a><a class="btn ghost small" href="../path1/">🏖️ مسار الساحل</a><a class="btn ghost small" href="../path3/">🐠 مسار الأعماق</a><a class="btn ghost small" href="../goal/">🔍 نشاط الهدف</a></nav>
+</main>
+<footer class="footer">المسار الثاني — محاكاة رقمية تفاعلية | TCIT419</footer>
+<script src="../assets/js/ui.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let st = 0, errors = 0; const logRows = [];
+  const fb = $('fb');
+  const feedback = (k, h) => { fb.className = 'fb ' + k + ' show'; fb.innerHTML = h; };
+  const clearFb = () => { fb.className = 'fb'; };
+  const speakNow = t => { DANA.danaSays($('dana'), t); };
+  const badge = k => { document.querySelectorAll('.badge')[k].classList.add('on'); DANA.sfx.clink(); DANA.confetti(50); $('nextSt').classList.remove('hidden'); };
+  const log = (what, val) => { logRows.push([what, val]); $('log').innerHTML = '<table class="t"><tr><th>ما قسته</th><th>القراءة</th></tr>' + logRows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</table>'; };
+  const setTabs = () => document.querySelectorAll('.tab').forEach((t, k) => t.className = 'tab' + (k < st ? ' done' : k === st ? ' cur' : ''));
+  const wrong = (h1, h2) => { errors++; DANA.sfx.no(); feedback(errors >= 2 ? 'hint' : 'no', errors >= 2 ? '💡 ' + h2 : '🤔 ' + h1); };
+  $('nextSt').onclick = () => { st++; errors = 0; clearFb(); $('nextSt').classList.add('hidden'); run(); scrollTo(0, 0); };
+
+  // ================= المحطة 1: ميزان السفينة =================
+  function s1() {
+    const objs = [
+      { e: '🌴', n: 'عذق رطب', m: 135, accept: [[135, 'g']] },
+      { e: '🐚', n: 'صدفة محار', m: 46, accept: [[46, 'g']] },
+      { e: '🪨', n: 'حجر الغوّاص', m: 1000, accept: [[1000, 'g'], [1, 'kg']] },
+    ];
+    let k = 0, onPan = [];
+    const WTS = [500, 100, 50, 20, 10, 5, 1];
+    function draw() {
+      const O = objs[k]; onPan = [];
+      speakNow(`مهمة ${k + 1} من 3: ما <b>كتلة</b> ${O.n}؟ ضع الأثقال في الكفة الأخرى حتى <b>تتوازن الكفتان</b>، ثم اجمع قيم الأثقال واكتب الكتلة مع <b>الوحدة</b>.${k === 2 ? ' تذكّر: 1000 جم = 1 كجم.' : ''}`);
+      $('stage').innerHTML = `<div class="lab">
+        <div class="mission">⚖️ قِس كتلة: ${O.e} ${O.n}<small>اضغط ثقلًا لإضافته • اضغط ثقلًا في الكفة لإزالته</small></div>
+        <div class="predict row">توقّعي: كتلة ${O.n} تقريبًا <select id="pred"><option>اختر</option><option>أقل من 100 جم</option><option>بين 100 و 500 جم</option><option>أكثر من 500 جم</option></select></div>
+        <svg viewBox="0 0 400 240" style="width:100%;max-width:520px;display:block;margin:auto" role="img" aria-label="ميزان ذو كفتين">
+          <rect x="192" y="70" width="16" height="140" fill="#8A5A3B"/><rect x="120" y="205" width="160" height="16" rx="8" fill="#8A5A3B"/>
+          <g id="beam" style="transition:transform .5s;transform-origin:200px 70px"><rect x="40" y="64" width="320" height="12" rx="6" fill="#0B3C5D"/>
+            <g id="pA" style="transition:transform .5s;transform-origin:70px 70px"><line x1="70" y1="70" x2="70" y2="130" stroke="#0B3C5D" stroke-width="3"/><path d="M15 130 h110 q-55 30 -110 0z" fill="#E8B53A"/><text x="70" y="124" font-size="42" text-anchor="middle">${O.e}</text></g>
+            <g id="pB" style="transition:transform .5s;transform-origin:330px 70px"><line x1="330" y1="70" x2="330" y2="130" stroke="#0B3C5D" stroke-width="3"/><path d="M275 130 h110 q-55 30 -110 0z" fill="#E8B53A"/><g id="stack"></g></g>
+          </g><circle cx="200" cy="70" r="9" fill="#FF7A59"/>
+          <path id="ptr" d="M200 70 L200 30" stroke="#FF7A59" stroke-width="4" style="transition:transform .5s;transform-origin:200px 70px"/>
+          <text id="status" x="200" y="236" font-size="15" text-anchor="middle" fill="#0B3C5D"></text>
+        </svg>
+        <div class="weights">${WTS.map(w => `<button class="wt ${w >= 100 ? 'big' : ''}" data-w="${w}">${w} جم</button>`).join('')}</div>
+        <div class="row" id="onpan"></div>
+        <div class="row" style="margin-top:8px">الكتلة = <input class="num" id="val" inputmode="numeric" placeholder="؟"> <select id="unit"><option value="">الوحدة</option><option value="g">جم</option><option value="kg">كجم</option><option value="ml">مل</option><option value="l">ل</option></select>
+        <button class="btn" id="check">تحقق ✔️</button></div></div>`;
+      document.querySelectorAll('.wt').forEach(b => b.onclick = () => { onPan.push(+b.dataset.w); DANA.sfx.clink(); update(); });
+      $('check').onclick = check; update();
+    }
+    function update() {
+      const O = objs[k], sum = onPan.reduce((a, b) => a + b, 0);
+      const diff = O.m - sum; // موجب: الجسم أثقل
+      const ang = Math.max(-14, Math.min(14, diff === 0 ? 0 : Math.sign(diff) * (4 + Math.min(10, Math.abs(diff) / 25))));
+      $('beam').style.transform = `rotate(${-ang}deg)`; $('pA').style.transform = `rotate(${ang}deg)`; $('pB').style.transform = `rotate(${ang}deg)`;
+      $('ptr').style.transform = `rotate(${-ang}deg)`;
+      $('status').textContent = diff === 0 ? '✔️ الكفتان متوازنتان!' : (diff > 0 ? 'كفة الجسم أثقل ← أضف أثقالًا' : 'كفة الأثقال أثقل ← أزل بعض الأثقال');
+      $('stack').innerHTML = onPan.map((w, i) => `<rect x="${290 + (i % 4) * 20}" y="${110 - Math.floor(i / 4) * 14}" width="18" height="12" rx="3" fill="#8d939b" stroke="#5d636b"/>`).join('');
+      $('onpan').innerHTML = onPan.length ? 'في الكفة: ' + onPan.map((w, i) => `<button class="wt" data-i="${i}" title="إزالة">${w} ✖</button>`).join('') : '<small>الكفة فارغة</small>';
+      $('onpan').querySelectorAll('.wt').forEach(b => b.onclick = () => { onPan.splice(+b.dataset.i, 1); update(); });
+    }
+    function check() {
+      const O = objs[k], sum = onPan.reduce((a, b) => a + b, 0), v = +$('val').value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), u = $('unit').value;
+      if (sum !== O.m) return wrong('الكفتان غير متوازنتين بعد. انظر إلى مؤشر الميزان.', 'أضف أو أزل الأثقال حتى يقف المؤشر في المنتصف تمامًا، ثم اجمع قيمها.');
+      if (u === 'ml' || u === 'l') return wrong('هذه وحدة حجم! ما وحدة الكتلة؟', 'نقيس الكتلة بالجرام (جم) أو الكيلوجرام (كجم)، أما المللتر واللتر فللحجم.');
+      if (!O.accept.some(([a, b]) => a === v && b === u)) {
+        if (v === onPan.length) return wrong('كتبت عدد الأثقال! اجمع قيمها.', `اجمع: ${onPan.join(' + ')} = ${sum} جم.`);
+        return wrong('راجع جمع الأثقال والوحدة.', `مجموع الأثقال = ${sum} جم${O.m === 1000 ? ' = 1 كجم' : ''}.`);
+      }
+      DANA.sfx.ok(); errors = 0;
+      feedback('ok', `✔️ ممتاز! عندما تتوازن الكفتان: كتلة ${O.n} = مجموع الأثقال = ${O.m} جم${O.m === 1000 ? ' = 1 كجم 🎉' : ''}. ${$('pred').selectedIndex ? 'قارن القراءة بتوقعك!' : ''}`);
+      log(`كتلة ${O.n}`, `${O.m} جم${O.m === 1000 ? ' (1 كجم)' : ''}`);
+      if (k < objs.length - 1) { k++; setTimeout(() => { clearFb(); draw(); }, 2300); }
+      else badge(0);
+    }
+    draw();
+  }
+
+  // ================= المحطة 2: المخبار المدرج =================
+  function s2() {
+    const tasks = [
+      { type: 'read', level: 70, txt: 'اقرأ: ما حجم الماء في المخبار؟' },
+      { type: 'read', level: 35, txt: 'اقرأ بدقة (استخدم العدسة 🔍): ما حجم الماء؟' },
+      { type: 'pour', target: 45, txt: 'صُبّ الماء حتى يصبح حجمه 45 مل بالضبط.' },
+    ];
+    let k = 0, level = 0, timer = null;
+    const Y0 = 260, H = 220; // 0 مل عند y=260 و100 مل عند y=40
+    const yOf = v => Y0 - v / 100 * H;
+    function scale() {
+      let s = '';
+      for (let v = 0; v <= 100; v += 5) { const y = yOf(v), major = v % 10 === 0; s += `<line x1="70" y1="${y}" x2="${major ? 100 : 88}" y2="${y}" stroke="#0B3C5D" stroke-width="${major ? 2.5 : 1.5}"/>` + (major && v % 20 === 0 ? `<text x="106" y="${y + 5}" font-size="14" fill="#0B3C5D">${v}</text>` : ''); }
+      return s;
+    }
+    function cylSVG(id) {
+      return `<svg id="${id}" viewBox="0 0 200 290" width="200" height="290" role="img" aria-label="مخبار مدرج">
+        <rect x="70" y="20" width="60" height="245" rx="6" fill="#f2fbfc" stroke="#0B3C5D" stroke-width="3"/>
+        <rect class="wl" x="72" y="${yOf(level)}" width="56" height="${Y0 - yOf(level) + 3}" fill="#4FB3BF" opacity=".75"/>
+        <path class="men" d="M72 ${yOf(level)} q28 6 56 0" fill="none" stroke="#1D7A8C" stroke-width="2"/>
+        ${scale()}<text x="100" y="285" font-size="13" text-anchor="middle" fill="#0B3C5D">مل</text></svg>`;
+    }
+    function render() {
+      const T = tasks[k];
+      $('cyl').innerHTML = cylSVG('c1');
+      $('zoomIn').innerHTML = cylSVG('c2');
+      const z = $('c2'); const cy = yOf(level);
+      z.setAttribute('viewBox', `55 ${cy - 30} 70 60`); z.setAttribute('width', 170); z.setAttribute('height', 170);
+      // نضيف أرقامًا لكل خط في العدسة
+      if (T.type === 'pour') $('lvl').textContent = '';
+    }
+    function draw() {
+      const T = tasks[k]; level = T.type === 'read' ? T.level : 0;
+      speakNow(`مهمة ${k + 1} من 3: ${T.txt} <br><small>كل خط طويل يزيد <b>10 مل</b>، والخط القصير بينهما يعني <b>5 مل</b>. اقرأ عند سطح الماء.</small>`);
+      $('stage').innerHTML = `<div class="lab"><div class="mission">🧪 ${T.txt}</div>
+        <div class="cyl-wrap"><div id="cyl"></div><div class="center"><div class="zoom" id="zoomIn" aria-label="عدسة مكبرة"></div><small>🔍 العدسة المكبرة</small></div></div>
+        ${T.type === 'pour' ? `<div class="row"><button class="btn holdbtn" id="pour">💧 اضغط مطولًا للصب</button><button class="btn ghost small holdbtn" id="spill">⬇️ أنقص 1 مل</button><button class="btn ghost small" id="empty">🗑️ أفرغ</button></div><p class="center" id="lvl"></p>` : ''}
+        <div class="row">الحجم = <input class="num" id="val" inputmode="numeric" placeholder="؟"> <select id="unit"><option value="">الوحدة</option><option value="ml">مل</option><option value="l">ل</option><option value="g">جم</option><option value="kg">كجم</option></select>
+        <button class="btn" id="check">تحقق ✔️</button></div></div>`;
+      render();
+      if (T.type === 'pour') {
+        const start = () => { stop(); timer = setInterval(() => { if (level < 100) { level++; render(); DANA.sfx.pop(); } }, 110); };
+        const stop = () => { clearInterval(timer); timer = null; };
+        $('pour').addEventListener('pointerdown', start); ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => $('pour').addEventListener(e, stop));
+        $('spill').onclick = () => { if (level > 0) { level--; render(); } };
+        $('empty').onclick = () => { level = 0; render(); };
+      }
+      $('check').onclick = check;
+    }
+    function check() {
+      const T = tasks[k], v = +$('val').value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), u = $('unit').value;
+      if (u === 'g' || u === 'kg') return wrong('الجرام والكيلوجرام للكتلة. ما وحدة الحجم؟', 'نقيس حجم السائل بالمللتر (مل) أو اللتر (ل).');
+      if (T.type === 'pour') {
+        if (level !== T.target) return wrong(`سطح الماء الآن ليس عند ${T.target} مل. استخدم العدسة.`, `45 تقع في منتصف المسافة بين 40 و50، عند الخط القصير. الماء الآن عند ${level} مل.`);
+        if (v !== T.target || u !== 'ml') return wrong('اكتب الحجم الذي وصلت إليه مع الوحدة.', 'اكتب 45 واختر «مل».');
+      } else if (v !== T.level || u !== 'ml') {
+        if (u === 'l') return wrong('اللتر وحدة كبيرة. هل هذا الماء القليل لتر كامل؟', '1 لتر = 1000 مل. الماء هنا أقل بكثير، فنستخدم «مل».');
+        return wrong('انظر إلى سطح الماء: أي خط يقابله؟', T.level % 10 ? `السطح عند الخط القصير بين ${T.level - 5} و${T.level + 5}، أي ${T.level} مل.` : `السطح عند الخط الطويل ${T.level} مل.`);
+      }
+      DANA.sfx.ok(); errors = 0;
+      const val = T.type === 'pour' ? T.target : T.level;
+      feedback('ok', `✔️ صحيح! حجم الماء = ${val} مل.`); log('حجم الماء في المخبار', val + ' مل');
+      if (k < tasks.length - 1) { k++; setTimeout(() => { clearFb(); draw(); }, 2000); } else badge(1);
+    }
+    draw();
+  }
+
+  // ================= المحطة 3: النوخذة يسأل =================
+  function s3() {
+    speakNow('النوخذة (قائد السفينة) يريد أن يقيس أشياء كثيرة! اختر لكل شيء <b>الأداة</b> و<b>الوحدة</b> المناسبتين، ثم اضغط «تحقق».');
+    const rows = [
+      ['🍚 كتلة كيس أرز كبير للرحلة', 'bal', 'kg'], ['🏺 كمية الماء في الجحلة الكبيرة', 'cyl', 'l'],
+      ['🦪 كتلة لؤلؤة صغيرة', 'bal', 'g'], ['🥛 كمية الحليب في كوب', 'cyl', 'ml'],
+    ];
+    $('stage').innerHTML = `<div class="lab"><div class="mission">🧭 طابق كل قياس بالأداة والوحدة</div><div class="match">${rows.map((r, i) => `
+      <div class="mrow" id="r${i}"><span class="lbl">${r[0]}</span>
+      <select data-i="${i}" class="tool"><option value="">الأداة</option><option value="bal">⚖️ الميزان ذو الكفتين</option><option value="cyl">🧪 المخبار المدرج</option></select>
+      <select data-i="${i}" class="un"><option value="">الوحدة</option><option value="g">جم</option><option value="kg">كجم</option><option value="ml">مل</option><option value="l">ل</option></select><span class="mk"></span></div>`).join('')}</div>
+      <p class="center"><button class="btn" id="check">تحقق ✔️</button></p></div>`;
+    $('check').onclick = () => {
+      let good = 0; const msgs = [];
+      rows.forEach((r, i) => {
+        const t = document.querySelector(`.tool[data-i="${i}"]`).value, u = document.querySelector(`.un[data-i="${i}"]`).value, row = $('r' + i);
+        const ok = t === r[1] && u === r[2]; row.className = 'mrow ' + (ok ? 'ok' : 'no'); row.querySelector('.mk').textContent = ok ? '✔️' : '✖️';
+        if (ok) good++;
+        else if (t && t !== r[1]) msgs.push(`${r[0]}: ${r[1] === 'bal' ? 'هذه «كتلة» فنستخدم الميزان.' : 'هذه «كمية سائل» أي حجم، فنستخدم المخبار.'}`);
+        else if (u) msgs.push(`${r[0]}: ${r[2] === 'kg' ? 'الشيء ثقيل جدًا، فالكيلوجرام أنسب.' : r[2] === 'l' ? 'كمية كبيرة جدًا، فاللتر أنسب.' : r[2] === 'g' ? 'شيء خفيف جدًا، فالجرام أنسب.' : 'كمية صغيرة، فالمللتر أنسب.'}`);
+      });
+      if (good === rows.length) { DANA.sfx.ok(); feedback('ok', '✔️ أحسنت يا مساعد النوخذة! الكتلة ← الميزان (جم للخفيف، كجم للثقيل). الحجم ← المخبار (مل للقليل، ل للكثير).'); log('مطابقة الأدوات والوحدات', '4 / 4'); badge(2); }
+      else { errors++; DANA.sfx.no(); feedback(errors >= 2 ? 'hint' : 'no', `أصبت ${good} من 4. ` + (errors >= 2 ? '💡 ' + msgs.join('<br>') : 'اسأل نفسك: هل نقيس «كتلة» أم «حجم سائل»؟ وهل الشيء كبير أم صغير؟')); }
+    };
+  }
+
+  function run() { setTabs(); if (st < 3) [s1, s2, s3][st](); else { $('stage').innerHTML = ''; $('dana').innerHTML = ''; $('end').classList.remove('hidden'); DANA.store.set('path2_done', true); } }
+  run();
+})();
+</script>
+</body>
+</html>

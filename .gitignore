@@ -1,0 +1,5 @@
+__pycache__/
+dist/_epub/
+tools/mindc/node_modules/
+node_modules/
+*.pyc

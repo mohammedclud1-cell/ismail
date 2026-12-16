@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>أعماق الهِير — بيئة غوص 360° | دانة وبحر المادة</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<script src="../assets/vendor/aframe-v1.5.0.min.js"></script>
+<style>
+  body{overflow:hidden}
+  a-scene{position:fixed!important;inset:0}
+  #hud{position:fixed;top:0;inset-inline:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:linear-gradient(180deg,rgba(11,60,93,.85),rgba(11,60,93,0));color:#fff;pointer-events:none}
+  #hud > *{pointer-events:auto}
+  #hud a{color:#fff;text-decoration:none;font-family:var(--font-title);font-weight:800}
+  .chips{display:flex;gap:6px}
+  .chip{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:700}
+  .chip.on{background:var(--gold);color:var(--deep)}
+  #panel{position:fixed;bottom:0;inset-inline:0;z-index:10;max-height:52vh;overflow:auto;background:rgba(255,251,242,.97);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.25);padding:12px 16px;transition:transform .3s}
+  #panel.min{transform:translateY(calc(100% - 52px))}
+  #panel .handle{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+  #panel h3{margin:0}
+  .mini{font-size:.9rem;color:#47657a}
+  #intro{position:fixed;inset:0;z-index:20;background:rgba(11,60,93,.92);color:#fff;display:grid;place-items:center;padding:16px}
+  #intro .card{color:var(--ink);max-width:640px}
+</style>
+</head>
+<body>
+<div id="intro"><div class="card">
+  <span class="pill high">المسار الثالث — «الأعماق» (أكثر من 75 درجة) — محتوى إثرائي</span>
+  <h1>🐠 أعماق الهِير</h1>
+  <div id="dana"></div>
+  <p><b>المشكلة:</b> الغوّاص البحريني قديمًا كان يربط <b>حجرًا</b> برجله لينزل بسرعة إلى الهِير (مغاص اللؤلؤ). لماذا الحجر؟ ولماذا لا يستخدم قطعة خشب كبيرة؟ ساعد دانة على اكتشاف السر!</p>
+  <p class="mini">🖱️ على الحاسوب: اسحب الشاشة بالفأرة لتنظر حولك، واضغط على الأجسام المضيئة.<br>📱 على الجوال: حرّك جوالك أو اسحب بإصبعك. 🥽 زر النظارة أسفل اليمين لوضع الواقع الافتراضي.</p>
+  <p class="mini">🔎 ستجد حولك 3 محطات: <b>مختبر الإزاحة</b> (أمامك) • <b>اطفُ أم اغطس؟</b> (يمينك) • <b>مكعبات الحجم نفسه</b> (يسارك). وبعدها يظهر <b>تحدي الغوّاص</b> خلفك.</p>
+  <button class="btn coral" id="go">انزل إلى الأعماق 🤿</button>
+</div></div>
+
+<div id="hud"><a href="../">🐚 دانة وبحر المادة</a>
+  <div class="chips"><span class="chip" id="c1">💧 الإزاحة</span><span class="chip" id="c2">🛟 الطفو</span><span class="chip" id="c3">🧊 الحجم نفسه</span><span class="chip" id="c4">🤿 التحدي</span></div></div>
+
+<div id="panel"><div class="handle" id="handle"><h3 id="ptitle">التعليمات</h3><button class="btn ghost small" id="tog" aria-label="تصغير">▾</button></div><div id="pbody"></div></div>
+
+<a-scene renderer="colorManagement:true;antialias:true" fog="type: exponential; color: #0d5a75; density: 0.045" background="color:#0d5a75"
+  vr-mode-ui="enabled:true" loading-screen="dotsColor:#E8B53A;backgroundColor:#0B3C5D" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+  <a-assets timeout="3000"></a-assets>
+
+  <a-entity light="type: ambient; color: #9fd7dc; intensity: 0.7"></a-entity>
+  <a-entity light="type: directional; color: #ffffff; intensity: 0.9" position="1 6 2"></a-entity>
+
+  <!-- الكاميرا -->
+  <a-entity id="rig" position="0 0 0">
+    <a-entity camera look-controls="reverseMouseDrag:false; magicWindowTrackingEnabled:true" position="0 1.6 0" wasd-controls="enabled:false">
+      <a-entity cursor="fuse:true; fuseTimeout:1500" raycaster="objects: .clickable; far: 20" position="0 0 -1"
+        geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02" material="color:#E8B53A; shader:flat"
+        animation__fuse="property: scale; startEvents: fusing; from: 1 1 1; to: 0.3 0.3 0.3; dur: 1500"
+        animation__reset="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 200" visible="false" id="gaze"></a-entity>
+    </a-entity>
+  </a-entity>
+
+  <!-- قاع البحر والبيئة -->
+  <a-plane id="floor" width="80" height="80" rotation="-90 0 0" color="#d8c497" roughness="1"></a-plane>
+  <a-sphere radius="45" color="#1b6f8a" material="side: back; shader: flat; opacity: 1"></a-sphere>
+  <a-entity id="env"></a-entity>
+
+  <!-- لوحة الترحيب أعلى المشهد (نص عربي يُرسم على لوحة) -->
+  <a-plane id="sign0" class="arlabel" position="0 3.3 -4" width="3.2" height="0.8" data-text="أعماق الهِير — مختبر دانة" data-size="64" data-bg="#0B3C5D" data-fg="#FFFBF2"></a-plane>
+
+  <!-- ===== المحطة 1: مختبر الإزاحة (أمام) ===== -->
+  <a-entity id="st1" position="0 0 -3">
+    <a-box position="0 0.45 0" width="1.6" height="0.9" depth="0.8" color="#8A5A3B"></a-box>
+    <!-- المخبار -->
+    <a-cylinder position="0 1.45 0" radius="0.2" height="1.1" material="color:#e8fbff; opacity:0.3; transparent:true; side:double; depthWrite:false"></a-cylinder>
+    <a-cylinder id="water1" position="0 1.175 0" radius="0.185" height="0.55" color="#1f8fb0"></a-cylinder>
+    <a-entity id="ticks1"></a-entity>
+    <a-dodecahedron id="stone1" class="clickable" radius="0.11" position="0.5 1.05 0" color="#6f7a83"
+      animation__hover="property: scale; startEvents: mouseenter; to: 1.2 1.2 1.2; dur: 200" animation__out="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 200"></a-dodecahedron>
+    <a-plane class="arlabel" position="0 2.25 0" width="1.9" height="0.45" data-text="💧 مختبر الإزاحة — اضغط الحجر" data-size="44"></a-plane>
+    <a-plane id="read1" class="arlabel" position="-0.75 1.5 0.05" width="0.8" height="0.35" data-text="50 مل" data-size="56" data-bg="#FFFBF2" data-fg="#0B3C5D"></a-plane>
+  </a-entity>
+
+  <!-- ===== المحطة 2: اطفُ أم اغطس؟ (يمين) ===== -->
+  <a-entity id="st2" position="3 0 0" rotation="0 -90 0">
+    <!-- حوض شفاف -->
+    <a-box position="0 0.9 0" width="2.2" height="1.6" depth="0.9" color="#bfefff" opacity="0.25" transparent="true"></a-box>
+    <a-box position="0 0.65 0" width="2.15" height="1.1" depth="0.85" color="#2a8fb0" opacity="0.45" transparent="true"></a-box>
+    <a-plane class="arlabel" position="0 2.15 0" width="1.9" height="0.45" data-text="🛟 اطفُ أم اغطس؟ — اضغط جسمًا" data-size="44"></a-plane>
+    <a-box id="o_wood" class="clickable fl" data-name="قطعة خشب" data-float="1" position="-0.75 1.95 0.0" width="0.32" height="0.16" depth="0.2" color="#b07a4a"></a-box>
+    <a-dodecahedron id="o_stone" class="clickable fl" data-name="حجر" data-float="0" position="-0.25 1.95 0" radius="0.12" color="#6f7a83"></a-dodecahedron>
+    <a-cylinder id="o_cork" class="clickable fl" data-name="سدادة فلّين" data-float="1" position="0.25 1.95 0" radius="0.08" height="0.16" color="#d9a96b"></a-cylinder>
+    <a-sphere id="o_iron" class="clickable fl" data-name="مسمار حديد" data-float="0" position="0.75 1.95 0" radius="0.07" color="#4a5560" metalness="0.8" roughness="0.3"></a-sphere>
+  </a-entity>
+
+  <!-- ===== المحطة 3: مكعبات الحجم نفسه (يسار) ===== -->
+  <a-entity id="st3" position="-3 0 0" rotation="0 90 0">
+    <a-box position="0 0.45 0" width="2" height="0.9" depth="0.7" color="#8A5A3B"></a-box>
+    <a-plane class="arlabel" position="0 2.1 0" width="2" height="0.45" data-text="🧊 مكعبات الحجم نفسه — اضغط كل مكعب" data-size="40"></a-plane>
+    <a-box id="k_wood" class="clickable cube" data-name="خشب" data-m="6" position="-0.6 1.1 0" width="0.3" height="0.3" depth="0.3" color="#b07a4a"></a-box>
+    <a-box id="k_stone" class="clickable cube" data-name="حجر" data-m="25" position="0 1.1 0" width="0.3" height="0.3" depth="0.3" color="#7d8790"></a-box>
+    <a-box id="k_iron" class="clickable cube" data-name="حديد" data-m="79" position="0.6 1.1 0" width="0.3" height="0.3" depth="0.3" color="#4a5560" metalness="0.8" roughness="0.3"></a-box>
+    <a-plane id="m_wood" class="arlabel" position="-0.6 1.55 0" width="0.5" height="0.25" data-text="؟ جم" data-size="44" data-bg="#FFFBF2" data-fg="#0B3C5D"></a-plane>
+    <a-plane id="m_stone" class="arlabel" position="0 1.55 0" width="0.5" height="0.25" data-text="؟ جم" data-size="44" data-bg="#FFFBF2" data-fg="#0B3C5D"></a-plane>
+    <a-plane id="m_iron" class="arlabel" position="0.6 1.55 0" width="0.5" height="0.25" data-text="؟ جم" data-size="44" data-bg="#FFFBF2" data-fg="#0B3C5D"></a-plane>
+  </a-entity>
+
+  <!-- ===== تحدي الغوّاص (خلف) ===== -->
+  <a-entity id="st4" position="0 0 3.2" rotation="0 180 0" visible="false">
+    <a-plane class="arlabel" position="0 2.6 0" width="2.4" height="0.45" data-text="🤿 تحدي الغوّاص — اختر الثقل المناسب" data-size="40"></a-plane>
+    <!-- الغوّاص -->
+    <a-entity id="diver" position="0 2.2 0" animation__bob="property: position; dir: alternate; dur: 1600; loop: true; to: 0 2.28 0">
+      <a-sphere radius="0.13" color="#c68e62" position="0 0.25 0"></a-sphere>
+      <a-cylinder radius="0.11" height="0.45" color="#f4f1ea" position="0 -0.05 0"></a-cylinder>
+      <a-cylinder radius="0.012" height="1.6" color="#d6c59a" position="0 1.0 0"></a-cylinder>
+    </a-entity>
+    <a-box id="w_log" class="clickable wt" data-name="جذع خشب كبير" data-ok="0" position="-0.8 0.35 0" width="0.7" height="0.25" depth="0.25" color="#b07a4a"></a-box>
+    <a-dodecahedron id="w_stone" class="clickable wt" data-name="حجر صغير ثقيل" data-ok="1" position="0 0.3 0" radius="0.14" color="#6f7a83"></a-dodecahedron>
+    <a-sphere id="w_balloon" class="clickable wt" data-name="بالون كبير" data-ok="0" position="0.8 0.5 0" radius="0.3" color="#FF7A59"></a-sphere>
+  </a-entity>
+</a-scene>
+
+<script src="../assets/js/ui.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const done = { s1: false, s2: new Set(), s3: new Set(), s4: false };
+
+  // ---------- رسم النص العربي على لوحات (A-Frame لا يدعم تشكيل العربية في a-text) ----------
+  function paint(el, text) {
+    const size = +(el.dataset.size || 48), bg = el.dataset.bg || 'rgba(11,60,93,0.85)', fg = el.dataset.fg || '#FFFBF2';
+    const w = el.getAttribute('width') || 1, h = el.getAttribute('height') || 0.4;
+    const c = document.createElement('canvas'); c.width = 1024; c.height = Math.round(1024 * h / w);
+    const g = c.getContext('2d');
+    g.fillStyle = bg; const r = 40; g.beginPath(); g.roundRect ? g.roundRect(0, 0, c.width, c.height, r) : g.rect(0, 0, c.width, c.height); g.fill();
+    g.direction = 'rtl'; g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
+    let fs = size * 2; g.font = `700 ${fs}px Tajawal, "Baloo Bhaijaan 2", sans-serif`;
+    while (g.measureText(text).width > c.width - 60 && fs > 20) { fs -= 4; g.font = `700 ${fs}px Tajawal, sans-serif`; }
+    g.fillText(text, c.width / 2, c.height / 2 + fs * 0.05);
+    el.setAttribute('material', 'shader: flat; transparent: true; side: double; color: #ffffff');
+    const apply = () => { const m = el.getObject3D('mesh'); if (!m) return; const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; m.material.map = tex; m.material.transparent = true; m.material.needsUpdate = true; };
+    el.getObject3D('mesh') ? apply() : el.addEventListener('loaded', apply, { once: true });
+  }
+  function setLabel(id, text) { const el = $(id); el.dataset.text = text; paint(el, text); }
+
+  // ---------- عناصر البيئة: أعشاب، مرجان، أسماك، فقاعات، صخور ----------
+  function buildEnv() {
+    const env = $('env'); const rnd = (a, b) => a + Math.random() * (b - a);
+    for (let i = 0; i < 40; i++) {
+      const ang = Math.random() * Math.PI * 2, r = rnd(5, 18);
+      const x = Math.cos(ang) * r, z = Math.sin(ang) * r;
+      const k = i % 4;
+      const e = document.createElement(k === 0 ? 'a-cone' : k === 1 ? 'a-dodecahedron' : 'a-cylinder');
+      if (k === 0) { e.setAttribute('radius-bottom', rnd(.1, .25)); e.setAttribute('radius-top', 0.02); e.setAttribute('height', rnd(1, 2.5)); e.setAttribute('color', ['#2e8b57', '#3fa96b', '#1f6f4a'][i % 3]); e.setAttribute('position', `${x} ${0.6} ${z}`);
+        e.setAttribute('animation', `property: rotation; dir: alternate; loop: true; dur: ${rnd(1800, 3000)}; from: -6 0 -4; to: 6 0 4; easing: easeInOutSine`); }
+      else if (k === 1) { e.setAttribute('radius', rnd(.3, .9)); e.setAttribute('color', ['#7d8790', '#8f9aa1', '#6a737a'][i % 3]); e.setAttribute('position', `${x} 0.1 ${z}`); }
+      else { e.setAttribute('radius', rnd(.05, .12)); e.setAttribute('height', rnd(.4, 1)); e.setAttribute('color', ['#FF7A59', '#ff9a7a', '#e86a8a', '#f4a259'][i % 4]); e.setAttribute('position', `${x} .3 ${z}`); }
+      env.appendChild(e);
+    }
+    // أسماك تدور حول المشهد
+    for (let i = 0; i < 7; i++) {
+      const holder = document.createElement('a-entity');
+      holder.setAttribute('animation', `property: rotation; to: 0 ${i % 2 ? 360 : -360} 0; loop: true; dur: ${rnd(14000, 26000)}; easing: linear`);
+      const fish = document.createElement('a-entity');
+      fish.setAttribute('position', `${rnd(6, 11)} ${rnd(1.5, 4)} 0`); fish.setAttribute('rotation', `0 ${i % 2 ? 0 : 180} 0`);
+      fish.innerHTML = `<a-sphere radius="0.18" scale="1.6 0.8 0.5" color="${['#E8B53A', '#FF7A59', '#4FB3BF', '#f4f1ea'][i % 4]}"></a-sphere><a-cone radius-bottom="0.14" radius-top="0" height="0.22" rotation="0 0 90" position="0.34 0 0" color="${['#c99320', '#d85f42', '#2f8f9b', '#d6c59a'][i % 4]}"></a-cone>`;
+      holder.appendChild(fish); env.appendChild(holder);
+    }
+    // فقاعات
+    for (let i = 0; i < 26; i++) {
+      const b = document.createElement('a-sphere');
+      const x = rnd(-8, 8), z = rnd(-8, 8);
+      b.setAttribute('radius', rnd(.02, .06)); b.setAttribute('color', '#e6f6f7'); b.setAttribute('opacity', .6); b.setAttribute('position', `${x} 0 ${z}`);
+      b.setAttribute('animation', `property: position; from: ${x} 0 ${z}; to: ${x} 8 ${z}; loop: true; dur: ${rnd(5000, 11000)}; delay: ${rnd(0, 5000)}; easing: linear`);
+      env.appendChild(b);
+    }
+    // أشعة ضوء
+    for (let i = 0; i < 5; i++) {
+      const ray = document.createElement('a-cone');
+      ray.setAttribute('radius-bottom', 1.2); ray.setAttribute('radius-top', .2); ray.setAttribute('height', 14);
+      ray.setAttribute('position', `${rnd(-10, 10)} 7 ${rnd(-10, 10)}`); ray.setAttribute('rotation', `${rnd(-8, 8)} 0 ${rnd(-8, 8)}`);
+      ray.setAttribute('material', 'color:#e6f6f7; opacity:0.07; transparent:true; shader:flat; side:double; depthWrite:false');
+      env.appendChild(ray);
+    }
+    // تدريج المخبار (خطوط كل 10 مل من 0 إلى 100)
+    const t = $('ticks1');
+    for (let v = 0; v <= 100; v += 10) {
+      const y = 0.9 + v / 100 * 1.1;
+      const l = document.createElement('a-box'); l.setAttribute('width', v % 50 ? .06 : .1); l.setAttribute('height', .008); l.setAttribute('depth', .005);
+      l.setAttribute('position', `-0.17 ${y} 0.2`); l.setAttribute('color', '#0B3C5D'); t.appendChild(l);
+    }
+  }
+  // مستوى الماء: 0 مل عند y=0.9 و100 مل عند y=2.0
+  function setWater(ml) { const h = ml / 100 * 1.1; const w = $('water1'); w.setAttribute('height', h); w.setAttribute('position', `0 ${0.9 + h / 2} 0`); }
+
+  // ---------- اللوحة السفلية ----------
+  function panel(title, html) { $('ptitle').textContent = title; $('pbody').innerHTML = html; $('panel').classList.remove('min'); }
+  $('handle').onclick = () => $('panel').classList.toggle('min');
+  function chip(id) { $(id).classList.add('on'); DANA.sfx.clink(); }
+  function checkUnlock() {
+    if (done.s1 && done.s2.size === 4 && done.s3.size === 3 && !$('st4').getAttribute('visible')) {
+      $('st4').setAttribute('visible', true);
+      DANA.confetti();
+      panel('🤿 ظهر تحدي الغوّاص خلفك!', '<p>استدر إلى الخلف 🔄. الغوّاص يحتاج إلى ثقل يجعله <b>يغوص بسرعة</b>، ولا يكون كبيرًا فيعيق حركته. اضغط على الثقل الذي تختاره.</p>');
+    }
+  }
+
+  function bind() {
+    // المحطة 1: الإزاحة
+    let dropped = false;
+    $('stone1').addEventListener('click', () => {
+      if (dropped) return; dropped = true; DANA.sfx.splash();
+      panel('💧 مختبر الإزاحة', `<p><b>توقّع أولًا:</b> في المخبار <b>50 مل</b> ماء. ماذا سيحدث لسطح الماء عند إسقاط الحجر؟</p>
+        <div class="opts"><button class="opt" data-p="up">يرتفع</button><button class="opt" data-p="same">يبقى كما هو</button><button class="opt" data-p="down">ينخفض</button></div><div id="s1b"></div>`);
+      $('pbody').querySelectorAll('.opt').forEach(o => o.onclick = () => {
+        $('pbody').querySelectorAll('.opt').forEach(x => x.disabled = true); o.classList.add('sel');
+        const s = $('stone1');
+        s.setAttribute('animation__drop', 'property: position; to: 0 1.55 0; dur: 500; easing: easeInQuad');
+        setTimeout(() => { s.setAttribute('animation__sink', 'property: position; to: 0 0.98 0; dur: 900; easing: easeOutQuad'); setWater(80); setLabel('read1', '80 مل'); }, 520);
+        setTimeout(() => {
+          $('s1b').innerHTML = `<div class="fb ${o.dataset.p === 'up' ? 'ok' : 'hint'} show">${o.dataset.p === 'up' ? '✔️ توقعك صحيح!' : '👀 لاحظ: ارتفع الماء!'} ارتفع الماء من 50 إلى 80 مل؛ لأن الحجر <b>أزاح</b> الماء وأخذ مكانه.</div>
+            <p><b>فسّر:</b> كم حجم الحجر؟</p><div class="opts"><button class="opt" data-v="30">30 مل</button><button class="opt" data-v="80">80 مل</button><button class="opt" data-v="130">130 مل</button></div><div id="s1c"></div>`;
+          $('s1b').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+            if (b.dataset.v === '30') { b.classList.add('right'); DANA.sfx.ok(); $('s1c').innerHTML = '<div class="fb ok show">✔️ حجم الحجر = الحجم بعد − الحجم قبل = 80 − 50 = <b>30 مل</b>. هذه طريقة <b>الإزاحة</b> لقياس حجم جسم صلب غير منتظم الشكل! 🎉</div>'; done.s1 = true; chip('c1'); checkUnlock(); }
+            else { b.classList.add('wrong'); DANA.sfx.no(); $('s1c').innerHTML = `<div class="fb no show">${b.dataset.v === '80' ? '80 مل هو الماء والحجر معًا. اطرح حجم الماء وحده (50).' : 'لا نجمع؛ الحجر جعل الماء يرتفع. احسب مقدار الارتفاع: 80 − 50.'}</div>`; }
+          });
+        }, 1600);
+      });
+    });
+
+    // المحطة 2: الطفو والغوص
+    document.querySelectorAll('.fl').forEach(el => el.addEventListener('click', () => {
+      if (done.s2.has(el.id)) return;
+      const name = el.dataset.name, floats = el.dataset.float === '1';
+      panel('🛟 اطفُ أم اغطس؟', `<p><b>توقّع:</b> ماذا سيحدث لـ<b>${name}</b> في الماء؟</p><div class="opts"><button class="opt" data-p="1">يطفو 🛟</button><button class="opt" data-p="0">يغوص ⚓</button></div><div id="s2b"></div>`);
+      $('pbody').querySelectorAll('.opt').forEach(o => o.onclick = () => {
+        $('pbody').querySelectorAll('.opt').forEach(x => x.disabled = true); o.classList.add('sel');
+        const p = el.getAttribute('position');
+        el.setAttribute('animation__in', `property: position; to: ${p.x} ${floats ? 1.2 : 0.22} ${p.z}; dur: ${floats ? 900 : 1400}; easing: easeOutQuad`);
+        if (floats) el.setAttribute('animation__rock', 'property: rotation; dir: alternate; loop: true; dur: 1200; from: 0 0 -6; to: 0 0 6; delay: 900');
+        DANA.sfx.splash(); done.s2.add(el.id);
+        const right = (o.dataset.p === '1') === floats;
+        const why = { 'قطعة خشب': 'الخشب خفيف بالنسبة لحجمه.', 'حجر': 'الحجر ثقيل بالنسبة لحجمه.', 'سدادة فلّين': 'الفلّين خفيف جدًا بالنسبة لحجمه.', 'مسمار حديد': 'مع أنه صغير جدًا، فالحديد ثقيل بالنسبة لحجمه!' }[name];
+        setTimeout(() => {
+          $('s2b').innerHTML = `<div class="fb ${right ? 'ok' : 'hint'} show">${right ? '✔️ توقعك صحيح!' : '👀 لاحظ النتيجة!'} ${name} ${floats ? 'يطفو' : 'يغوص'}. <b>فسّر:</b> ${why}</div>
+            <p class="mini">جرّبت ${done.s2.size} من 4 أجسام.${done.s2.size === 4 ? ' 🌟 هل لاحظت؟ المسمار الصغير غاص، والخشبة الأكبر طفت! الطفو لا يعتمد على الحجم وحده.' : ''}</p>`;
+          if (done.s2.size === 4) { chip('c2'); checkUnlock(); }
+        }, 1000);
+      });
+    }));
+
+    // المحطة 3: مكعبات الحجم نفسه
+    document.querySelectorAll('.cube').forEach(el => el.addEventListener('click', () => {
+      const id = el.id.replace('k_', ''); setLabel('m_' + id, el.dataset.m + ' جم'); done.s3.add(id); DANA.sfx.clink();
+      el.setAttribute('animation__pop', 'property: scale; from: 1.25 1.25 1.25; to: 1 1 1; dur: 400');
+      let html = '<p>المكعبات الثلاثة لها <b>الحجم نفسه</b> (10 مل لكل مكعب). اضغط كل مكعب لتعرف كتلته.</p><table class="t"><tr><th>المادة</th><th>الحجم</th><th>الكتلة</th></tr>' +
+        ['wood', 'stone', 'iron'].map(k => { const e = $('k_' + k); return `<tr><td>${e.dataset.name}</td><td>10 مل</td><td>${done.s3.has(k) ? e.dataset.m + ' جم' : '؟'}</td></tr>`; }).join('') + '</table>';
+      if (done.s3.size === 3) html += `<p><b>استنتج:</b> لماذا اختلفت الكتل مع أن الأحجام متساوية؟</p><div class="opts"><button class="opt" data-a="1">لأن كل مادة تختلف في «ثقلها بالنسبة لحجمها»</button><button class="opt" data-a="0">لأن المكعب الحديدي أكبر</button><button class="opt" data-a="0">لأن لون المكعبات مختلف</button></div><div id="s3b"></div>`;
+      panel('🧊 مكعبات الحجم نفسه', html);
+      $('pbody').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        if (b.dataset.a === '1') { b.classList.add('right'); DANA.sfx.ok(); $('s3b').innerHTML = '<div class="fb ok show">✔️ رائع! يسمي العلماء «ثقل المادة بالنسبة لحجمها» <b>الكثافة</b>. الحديد كثيف جدًا، والخشب أقل كثافة؛ لذلك يطفو الخشب ويغوص الحديد.</div>'; chip('c3'); checkUnlock(); }
+        else { b.classList.add('wrong'); DANA.sfx.no(); $('s3b').innerHTML = '<div class="fb no show">انظر إلى عمود الحجم: كل المكعبات 10 مل، والكتلة لا تتعلق باللون. ما الذي يختلف إذن؟ المادة نفسها!</div>'; }
+      });
+    }));
+
+    // المحطة 4: التحدي
+    document.querySelectorAll('.wt').forEach(el => el.addEventListener('click', () => {
+      if (!$('st4').getAttribute('visible') || done.s4) return;
+      const ok = el.dataset.ok === '1', name = el.dataset.name;
+      if (ok) {
+        done.s4 = true; chip('c4'); DANA.sfx.ok(); DANA.confetti();
+        $('diver').removeAttribute('animation__bob'); $('diver').setAttribute('animation__dive', 'property: position; to: 0 0.6 0; dur: 1500; easing: easeInQuad');
+        el.setAttribute('animation__dive', 'property: position; to: 0 0.3 0; dur: 1500');
+        panel('🏆 أنقذت رحلة الغوّاص!', `<div class="fb ok show">✔️ الحجر الصغير الثقيل هو الأفضل: <b>كتلته كبيرة وحجمه صغير</b>؛ فيسحب الغوّاص إلى القاع بسرعة دون أن يعيقه. هذا سر «الحجر» عند غوّاصي البحرين!</div>
+          <p><b>ماذا تعلمت في الأعماق؟</b></p><ul><li>نقيس حجم الجسم الصلب غير المنتظم بالإزاحة: <b>الحجم = الماء بعد − الماء قبل</b>.</li><li>الطفو والغوص لا يعتمدان على الحجم وحده.</li><li>المواد تختلف في ثقلها بالنسبة لحجمها (<b>الكثافة</b>).</li></ul>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn coral" href="../assess/high.html">📝 تقييم المسار (سؤال واحد)</a><a class="btn ghost small" href="../goal/">🔍 نشاط الهدف</a></div>`);
+        DANA.store.set('path3_done', true);
+      } else {
+        DANA.sfx.no();
+        panel('🤿 تحدي الغوّاص', `<div class="fb no show">${name === 'بالون كبير' ? 'البالون كبير لكنه خفيف جدًا — سيرفع الغوّاص إلى الأعلى بدل أن يُنزله!' : 'جذع الخشب كبير الحجم وخفيف بالنسبة لحجمه — سيطفو ويعيق حركة الغوّاص.'}</div><p>💡 تلميح: تذكّر المكعبات؛ نريد مادة <b>ثقيلة بالنسبة لحجمها</b>.</p>`);
+      }
+    }));
+  }
+
+  const scene = document.querySelector('a-scene');
+  const start = async () => {
+    try { await document.fonts.load('700 40px Tajawal'); } catch (e) {}
+    document.querySelectorAll('.arlabel').forEach(el => paint(el, el.dataset.text));
+    buildEnv(); setWater(50); bind();
+  };
+  scene.hasLoaded ? start() : scene.addEventListener('loaded', start);
+  scene.addEventListener('enter-vr', () => { $('gaze').setAttribute('visible', true); $('panel').classList.add('min'); });
+  scene.addEventListener('exit-vr', () => $('gaze').setAttribute('visible', false));
+
+  DANA.danaSays($('dana'), 'أنا معك في الأعماق! <b>توقّع</b> أولًا، ثم <b>لاحظ</b>، ثم <b>فسّر</b>.');
+  $('go').onclick = () => { $('intro').remove(); panel('🗺️ ابدأ الاستكشاف', '<p>أمامك <b>مختبر الإزاحة</b>: اضغط على الحجر الرمادي بجانب المخبار. ثم استدر يمينًا إلى حوض <b>اطفُ أم اغطس؟</b>، ويسارًا إلى <b>مكعبات الحجم نفسه</b>.</p><p class="mini">بعد إنهاء المحطات الثلاث يظهر <b>تحدي الغوّاص</b> خلفك.</p>'); DANA.sfx.splash(); };
+})();
+</script>
+</body>
+</html>
