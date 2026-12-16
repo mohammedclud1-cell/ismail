@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دانة وبحر المادة — درس «المادة وقياسها» | العلوم للصف الثالث</title>
+<meta name="description" content="درس رقمي تفاعلي وفق نظام التدريس الذكي: اختبار تشخيصي، ثلاثة مسارات تعلم مخصصة، ونشاط واقع معزز.">
+<link rel="stylesheet" href="assets/css/theme.css">
+<style>
+  .hero{background:linear-gradient(180deg,var(--deep),var(--sea) 60%,var(--lagoon));color:#fff;padding:24px 16px 70px;position:relative;text-align:center}
+  .hero h1{color:#fff;font-size:clamp(2rem,6vw,3.2rem);margin:.2em 0}
+  .hero .dana{width:120px;margin:auto}
+  .hero::after{content:"";position:absolute;inset:auto 0 -1px 0;height:50px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'><path d='M0 30 C150 60 300 0 450 30 S750 60 900 30 1050 0 1200 30 V60 H0Z' fill='%23FFFBF2'/></svg>") center/100% 100% no-repeat}
+  .journey{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .stop{border-radius:var(--r);padding:16px;color:#fff;text-decoration:none;box-shadow:var(--shadow);display:block;transition:transform .15s}
+  .stop:hover{transform:translateY(-4px)}
+  .stop .ic{font-size:2.4rem}
+  .stop h3{color:#fff;margin:.2em 0}
+  .s0{background:linear-gradient(135deg,#8A5A3B,#b07a4a)}.s1{background:linear-gradient(135deg,#FF7A59,#f4a259)}.s2{background:linear-gradient(135deg,#1D7A8C,#4FB3BF)}.s3{background:linear-gradient(135deg,#0B3C5D,#1D7A8C)}.s4{background:linear-gradient(135deg,#E8B53A,#c99320);color:var(--deep)}.s4 h3{color:var(--deep)}
+  .me{background:#fff;border-radius:14px;padding:8px 12px;margin-top:8px;color:var(--ink);font-weight:700;display:none}
+</style></head>
+<body>
+<section class="hero">
+  <div class="dana" id="danaSvg"></div>
+  <h1>دانة وبحر المادة</h1>
+  <p style="font-size:1.15rem">رحلة غوص بحرينية لاكتشاف <b>المادة</b> وقياس <b>كتلتها</b> و<b>حجمها</b></p>
+  <p class="pill" style="background:#ffffff33;color:#fff">العلوم • الصف الثالث • وحدة «ملاحظة المواد» • درس «المادة وقياسها»</p>
+  <div class="me" id="me"></div>
+</section>
+<main class="wrap">
+  <div class="journey">
+    <a class="stop s0" href="diagnostic/"><span class="ic">🤿</span><h3>1. فحص الغوّاص</h3><p>اختبار تشخيصي: 20 سؤالًا / 100 درجة يحدد مسارك.</p></a>
+    <a class="stop s1" href="path1/"><span class="ic">🏖️</span><h3>الساحل</h3><p>أقل من 25 درجة • قصة تفاعلية مصوّتة بالتلعيب.</p></a>
+    <a class="stop s2" href="path2/"><span class="ic">⚓</span><h3>الهِير</h3><p>من 25 إلى 75 درجة • محاكاة مختبر القياس.</p></a>
+    <a class="stop s3" href="path3/"><span class="ic">🐠</span><h3>الأعماق</h3><p>أكثر من 75 درجة • بيئة غوص 360° / VR.</p></a>
+    <a class="stop s4" href="goal/"><span class="ic">🔍</span><h3>ميزان الطوّاش السحري</h3><p>نشاط الهدف للجميع • الواقع المعزز WebAR.</p></a>
+  </div>
+  <div class="card foam">
+    <h2>🧭 كيف أستخدم الرحلة؟</h2>
+    <ol>
+      <li>ابدأ بـ<b>فحص الغوّاص</b>؛ ستظهر درجتك ومسارك المقترح.</li>
+      <li>ادخل مسارك، ونفّذ محطاته، ثم أجب عن <b>سؤال التقييم</b> واقرأ التغذية الراجعة.</li>
+      <li>انتقل إلى <b>ميزان الطوّاش السحري</b> بالواقع المعزز، ثم أجب عن <b>تقييم الهدف</b>.</li>
+    </ol>
+    <p class="mini">لا يحتاج الموقع إلى تسجيل دخول، ويحفظ تقدمك في جهازك فقط.</p>
+  </div>
+  <div class="card"><h3>📝 التقييمات</h3><div class="nav-paths">
+    <a class="btn ghost small" href="assess/low.html">تقييم الساحل</a><a class="btn ghost small" href="assess/mid.html">تقييم الهِير</a>
+    <a class="btn ghost small" href="assess/high.html">تقييم الأعماق</a><a class="btn ghost small" href="assess/goal.html">تقييم الهدف</a>
+    <a class="btn ghost small" href="markers/">🃏 بطاقات الواقع المعزز</a></div></div>
+</main>
+<footer class="footer">مشروع مقرر تكنولوجيا التعليم الإبداعية TCIT419 — كلية محمد جابر الأنصاري للمعلمين — إعداد: إسماعيل عبدالله علي القشار</footer>
+<script src="assets/js/ui.js"></script>
+<script>
+document.getElementById('danaSvg').innerHTML = DANA.DANA_SVG;
+const d = DANA.store.get().diagnostic;
+if (d) { const n = {low:'الساحل 🏖️', mid:'الهِير ⚓', high:'الأعماق 🐠'}[d.route]; const me = document.getElementById('me'); me.style.display = 'inline-block'; me.textContent = `آخر نتيجة لك في فحص الغوّاص: ${d.score} / 100 — مسارك: ${n}`; }
+</script>
+</body></html>

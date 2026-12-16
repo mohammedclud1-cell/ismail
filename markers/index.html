@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بطاقات الواقع المعزز — ميزان الطوّاش السحري</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<style>
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .cards figure{margin:0;background:#fff;border-radius:18px;padding:10px;box-shadow:var(--shadow);text-align:center}
+  .cards img{width:100%;height:auto;border-radius:12px}
+  @media print{.noprint{display:none}.topbar{display:none}body{background:#fff}.cards{grid-template-columns:1fr 1fr;gap:8mm}.cards figure{box-shadow:none;break-inside:avoid;padding:0}.wrap{padding:0}}
+</style></head>
+<body>
+<header class="topbar"><div class="row"><a class="brand" href="../">🐚 دانة وبحر المادة</a><span class="pill">بطاقات الواقع المعزز</span></div></header>
+<main class="wrap">
+  <div class="noprint card sand">
+    <h1>🃏 بطاقات «ميزان الطوّاش السحري»</h1>
+    <p>اطبع البطاقات الأربع بالألوان (يفضل ورق مقوى بحجم A4 — بطاقتان في الصفحة)، أو اعرضها على شاشة الحاسوب، ثم افتح <a href="../goal/">نشاط الواقع المعزز</a> على الجوال ووجّه الكاميرا إليها.</p>
+    <p>✅ نصائح: إضاءة جيدة • لا تثنِ البطاقة • ضع البطاقتين متجاورتين على الطاولة • أبعد الجوال حتى ترى البطاقتين كاملتين.</p>
+    <button class="btn" onclick="print()">🖨️ طباعة البطاقات</button>
+  </div>
+  <div class="cards">
+    <figure><img src="cards/1_balloon.png" alt="بطاقة 1: البالون المنفوخ"></figure>
+    <figure><img src="cards/2_sponge.png" alt="بطاقة 2: الإسفنجة البحرية"></figure>
+    <figure><img src="cards/3_stone.png" alt="بطاقة 3: حجر الغوّاص"></figure>
+    <figure><img src="cards/4_iron.png" alt="بطاقة 4: كرة الحديد الصغيرة"></figure>
+  </div>
+</main></body></html>
