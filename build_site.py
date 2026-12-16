@@ -24,8 +24,8 @@ with open(os.path.join(SITE, "assets/js/data.js"), "w", encoding="utf-8") as f:
 os.makedirs(os.path.join(SITE, "assess"), exist_ok=True)
 NEXT = {
     "low": ("../path2/", "🌊 تابع إلى مسار «الهِير»", "../path1/", "↩️ راجع رحلة الساحل"),
-    "mid": ("../goal/", "🔍 انطلق إلى نشاط الهدف: ميزان الطوّاش", "../path2/", "↩️ راجع مختبر السفينة"),
-    "high": ("../goal/", "🔍 انطلق إلى نشاط الهدف: ميزان الطوّاش", "../path3/", "↩️ راجع أعماق الهِير"),
+    "mid": ("../goal360/", "🔍 انطلق إلى نشاط الهدف: دكان الطوّاش 360°", "../path2/", "↩️ راجع مختبر السفينة"),
+    "high": ("../goal360/", "🔍 انطلق إلى نشاط الهدف: دكان الطوّاش 360°", "../path3/", "↩️ راجع أعماق الهِير"),
     "goal": ("../", "🏝️ عُد إلى سفينة البوم — أكملت الرحلة!", "../goal/", "↩️ راجع ميزان الطوّاش"),
 }
 TITLES = {"low": "تقييم مسار «الساحل»", "mid": "تقييم مسار «الهِير»", "high": "تقييم مسار «الأعماق»", "goal": "تقييم الهدف التعليمي"}
@@ -52,7 +52,7 @@ for key in ["low", "mid", "high", "goal"]:
         VERDICT = ("if (r.correct) { const act = DANA.store.get().goal_activity; const okAct = act && act.correct >= 4; const okQ = r.tries <= 2;"
           " const lvl = (okAct && act.correct === 5 && r.tries === 1) ? '🏆 حققت الهدف بتميّز' : (okAct && okQ) ? '✅ حققت الهدف' : (!act ? 'ℹ️ أكمل نشاط ميزان الطوّاش أولًا ليُحكم على الهدف' : '🔁 لم تحقق الهدف بعد — لنتدرّب معًا');"
           " box.innerHTML += '<hr><p><b>محك تحقق الهدف:</b> 4 من 5 مقارنات صحيحة في نشاط الواقع المعزز + إجابة صحيحة عن هذا السؤال خلال محاولتين.</p><p>نتيجتك في النشاط: <b>' + (act ? act.correct + ' / ' + act.total : 'لم يُسجَّل بعد') + '</b> — محاولاتك هنا: <b>' + r.tries + '</b></p><p class=\"big\"><b>' + lvl + '</b></p>'"
-          " + ((okAct && okQ) ? '' : '<details open><summary><b>خطة الدعم</b></summary><ol>" + sup.replace("'", "\\'") + "</ol><p><a class=\"btn ghost small\" href=\"../path2/\">⚓ أعد محطتي الميزان والمخبار</a> <a class=\"btn ghost small\" href=\"../goal/\">🔍 أعد مهام الواقع المعزز</a></p></details>'); }")
+          " + ((okAct && okQ) ? '' : '<details open><summary><b>خطة الدعم</b></summary><ol>" + sup.replace("'", "\\'") + "</ol><p><a class=\"btn ghost small\" href=\"../goal360/\">🛖 أعد جولة الدكان 360°</a> <a class=\"btn ghost small\" href=\"../goal/\">🔍 أعد مهام الواقع المعزز</a></p></details>'); }")
     page = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{TITLES[key]} — دانة وبحر المادة</title>
@@ -65,7 +65,7 @@ for key in ["low", "mid", "high", "goal"]:
   <div class="card foam" id="result" hidden></div>
   <nav class="nav-paths">
     <a class="btn ghost small" href="../path1/">🏖️ الساحل</a><a class="btn ghost small" href="../path2/">⚓ الهِير</a>
-    <a class="btn ghost small" href="../path3/">🐠 الأعماق</a><a class="btn ghost small" href="../goal/">🔍 نشاط الهدف</a>
+    <a class="btn ghost small" href="../path3/">🐠 الأعماق</a><a class="btn ghost small" href="../goal360/">🔍 نشاط الهدف</a>
   </nav>
 </main>
 <footer class="footer">TCIT419 — دانة وبحر المادة</footer>

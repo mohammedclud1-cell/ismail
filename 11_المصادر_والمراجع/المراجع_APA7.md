@@ -8,20 +8,25 @@
 6. VanLehn, K. (2011). The relative effectiveness of human tutoring, intelligent tutoring systems, and other tutoring systems. Educational Psychologist, 46(4), 197–221. https://doi.org/10.1080/00461520.2011.611369
 7. Ma, W., Adesope, O. O., Nesbit, J. C., & Liu, Q. (2014). Intelligent tutoring systems and learning outcomes: A meta-analysis. Journal of Educational Psychology, 106(4), 901–918. https://doi.org/10.1037/a0037123
 8. White, R., & Gunstone, R. (1992). Probing understanding. Falmer Press.
-9. Kapp, K. M. (2012). The gamification of learning and instruction: Game-based methods and strategies for training and education. Pfeiffer.
-10. Radu, I. (2014). Augmented reality in education: A meta-review and cross-media analysis. Personal and Ubiquitous Computing, 18(6), 1533–1543. https://doi.org/10.1007/s00779-013-0747-y
-11. UNESCO World Heritage Centre. (2012). Pearling, testimony of an island economy. https://whc.unesco.org/en/list/1364
-12. A-Frame. (2023). A-Frame (Version 1.5.0) [Computer software]. https://aframe.io
-13. Yuen, H. K. (n.d.). MindAR (Version 1.2.5) [Computer software]. GitHub. https://github.com/hiukim/mind-ar-js
-14. Google. (n.d.). Forms service: Apps Script [Technical documentation]. Google for Developers. https://developers.google.com/apps-script/reference/forms
-15. Goyal, K. (n.d.). Calibre: E-book management (Version 7+) [Computer software]. https://calibre-ebook.com
-16. W3C. (n.d.). EPUBCheck (Version 5.1.0) [Computer software]. GitHub. https://github.com/w3c/epubcheck
-17. python-openxml. (n.d.). python-docx [Computer software]. GitHub. https://github.com/python-openxml/python-docx
-18. Microsoft. (n.d.). Playwright [Computer software]. https://playwright.dev
-19. GitHub. (n.d.). GitHub Pages documentation. https://docs.github.com/en/pages
-20. Ek Type. (n.d.). Baloo Bhaijaan 2 [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Baloo+Bhaijaan+2
-21. Boutros Fonts. (n.d.). Tajawal [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Tajawal
-22. الصور والرسوم (الشخصيات، والبطاقات، وأشكال الأسئلة، والغلاف) رُسمت برمجيًا بصيغة SVG ضمن المشروع، والمؤثرات الصوتية مولَّدة برمجيًا عبر Web Audio API، والتعليق الصوتي عبر Web Speech API في متصفح المستخدم؛ لذا لا توجد صور أو أصوات مأخوذة من مصادر خارجية.
-23. Anthropic. (2026). Claude [Large language model]. https://claude.ai — استُخدم في المساعدة على البرمجة وصياغة المسودات، وراجع الطالب المخرجات وعدّلها وتحقق منها.
+9. Kolb, D. A. (1984). Experiential learning: Experience as the source of learning and development. Prentice-Hall.
+10. Kyndt, E., Raes, E., Lismont, B., Timmers, F., Cascallar, E., & Dochy, F. (2013). A meta-analysis of the effects of face-to-face cooperative learning. Do recent studies falsify or verify earlier findings? Educational Research Review, 10, 133–149. https://doi.org/10.1016/j.edurev.2013.02.002
+11. Makransky, G., & Petersen, G. B. (2021). The cognitive affective model of immersive learning (CAMIL): A theoretical research-based model of learning in immersive virtual reality. Educational Psychology Review, 33(3), 937–958. https://doi.org/10.1007/s10648-020-09586-2
+12. National Research Council. (2000). Inquiry and the national science education standards: A guide for teaching and learning. National Academies Press. https://doi.org/10.17226/9596
+13. Wisniewski, B., Zierer, K., & Hattie, J. (2020). The power of feedback revisited: A meta-analysis of educational feedback research. Frontiers in Psychology, 10, Article 3087. https://doi.org/10.3389/fpsyg.2019.03087
+14. Kapp, K. M. (2012). The gamification of learning and instruction: Game-based methods and strategies for training and education. Pfeiffer.
+15. Radu, I. (2014). Augmented reality in education: A meta-review and cross-media analysis. Personal and Ubiquitous Computing, 18(6), 1533–1543. https://doi.org/10.1007/s00779-013-0747-y
+16. UNESCO World Heritage Centre. (2012). Pearling, testimony of an island economy. https://whc.unesco.org/en/list/1364
+17. A-Frame. (2023). A-Frame (Version 1.5.0) [Computer software]. https://aframe.io
+18. Yuen, H. K. (n.d.). MindAR (Version 1.2.5) [Computer software]. GitHub. https://github.com/hiukim/mind-ar-js
+19. Google. (n.d.). Forms service: Apps Script [Technical documentation]. Google for Developers. https://developers.google.com/apps-script/reference/forms
+20. Goyal, K. (n.d.). Calibre: E-book management (Version 7+) [Computer software]. https://calibre-ebook.com
+21. W3C. (n.d.). EPUBCheck (Version 5.1.0) [Computer software]. GitHub. https://github.com/w3c/epubcheck
+22. python-openxml. (n.d.). python-docx [Computer software]. GitHub. https://github.com/python-openxml/python-docx
+23. Microsoft. (n.d.). Playwright [Computer software]. https://playwright.dev
+24. GitHub. (n.d.). GitHub Pages documentation. https://docs.github.com/en/pages
+25. Ek Type. (n.d.). Baloo Bhaijaan 2 [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Baloo+Bhaijaan+2
+26. Boutros Fonts. (n.d.). Tajawal [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Tajawal
+27. الصور والرسوم (الشخصيات، والبطاقات، وأشكال الأسئلة، والغلاف) رُسمت برمجيًا بصيغة SVG ضمن المشروع، والمؤثرات الصوتية مولَّدة برمجيًا عبر Web Audio API، والتعليق الصوتي عبر Web Speech API في متصفح المستخدم؛ لذا لا توجد صور أو أصوات مأخوذة من مصادر خارجية.
+28. Anthropic. (2026). Claude [Large language model]. https://claude.ai — استُخدم في المساعدة على البرمجة وصياغة المسودات، وراجع الطالب المخرجات وعدّلها وتحقق منها.
 
 > تحقّقتُ من وجود المراجع العلمية ومعرّفات DOI عبر البحث (Crossref/الناشر/موقع المجلة). مراجع البرمجيات بلا سنة إصدار مؤكدة كُتبت (n.d.). دليل المعلم لم يُدرج لأنه لم يُطّلع عليه؛ إن استُخدم فأضفه بالصيغة نفسها لكتاب الطالب.

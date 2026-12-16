@@ -3,3 +3,4 @@ dist/_epub/
 tools/mindc/node_modules/
 node_modules/
 *.pyc
+tools/undefined/

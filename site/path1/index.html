@@ -38,7 +38,7 @@
   <span class="pill low">المسار الأول — «الساحل» (أقل من 25 درجة)</span>
   <h1>🏖️ رحلة الساحل مع دانة</h1>
   <div class="stations" id="stations">
-    <div class="st">1. كل شيء حولك مادة</div><div class="st">2. صندوق الحواس</div><div class="st">3. ميزان الطوّاش</div><div class="st">4. جحلة الماء</div>
+    <div class="st">1. حواسي الخمس</div><div class="st">2. صندوق الحواس</div><div class="st">3. ميزان الطوّاش</div><div class="st">4. جحلة الماء</div>
   </div>
   <div id="dana"></div>
   <section id="stage"></section>
@@ -48,7 +48,7 @@
 
   <section id="end" class="card sand hidden center">
     <h2>🎉 جمعت اللآلئ الأربع!</h2>
-    <p>أنت الآن تعرف أن كل شيء حولك <b>مادة</b> لها <b>كتلة</b> وتشغل <b>حيزًا</b>، وأننا نصف المادة بصفاتها ونقارن بينها.</p>
+    <p>أنت الآن جاهز للدرس: تعرف <b>الحاسة</b> المناسبة لكل صفة، وتميّز <b>الأكبر</b> و<b>الأثقل</b> بالميزان ذي الكفتين، وتميّز الإناء الذي <b>يتسع لماء أكثر</b>.</p>
     <a class="btn coral" href="../assess/low.html">📝 تقييم المسار (سؤال واحد)</a>
   </section>
 
@@ -56,7 +56,7 @@
     <p><b>أنا (التلميذ):</b> أستمع إلى دانة 🔊، وأنفذ مهمة كل محطة، وأقرأ التلميح إذا أخطأت ثم أحاول من جديد، وأجمع اللآلئ الأربع، ثم أجيب عن سؤال التقييم.</p>
     <p><b>معلمي:</b> يتأكد من عمل الصوت، ويتابعني، ويعطيني أجسامًا حقيقية (صدفة، حجر، كأس) إذا احتجت، ويوجهني بعد التقييم.</p>
   </details>
-  <nav class="nav-paths"><a class="btn ghost small" href="../diagnostic/">🤿 فحص الغوّاص</a><a class="btn ghost small" href="../path2/">⚓ مسار الهِير</a><a class="btn ghost small" href="../path3/">🐠 مسار الأعماق</a><a class="btn ghost small" href="../goal/">🔍 نشاط الهدف</a></nav>
+  <nav class="nav-paths"><a class="btn ghost small" href="../diagnostic/">🤿 فحص الغوّاص</a><a class="btn ghost small" href="../path2/">⚓ مسار الهِير</a><a class="btn ghost small" href="../path3/">🐠 مسار الأعماق</a><a class="btn ghost small" href="../goal360/">🔍 نشاط الهدف</a></nav>
 </main>
 <footer class="footer">المسار الأول — قصة رقمية تفاعلية مصوّتة بالتلعيب | TCIT419</footer>
 <script src="../assets/js/ui.js"></script>
@@ -74,23 +74,30 @@
   function wrong(hint1, hint2) { errors++; DANA.sfx.no(); feedback(errors >= 2 ? 'hint' : 'no', errors >= 2 ? '💡 ' + hint2 : '🤔 ' + hint1); }
   $('nextSt').onclick = () => { st++; errors = 0; $('learned').innerHTML = ''; $('nextSt').classList.add('hidden'); clearFb(); run(); window.scrollTo(0, 0); };
 
-  // ---------- المحطة 1: كل شيء حولك مادة ----------
+  // ---------- المحطة 1: حواسي الخمس (مهارة 1-1) ----------
   function s1() {
-    speakNow('أهلًا بك على ساحل البحرين! <b>المادة</b> هي كل شيء له كتلة ويشغل حيزًا (مكانًا). المس كل شيء تراه <b>مادة</b>. انتبه: شيئان هنا ليسا مادة!');
-    const items = [['🪨', 'حجر', 1], ['🐚', 'صدفة', 1], ['💧', 'ماء البحر', 1], ['🎈', 'الهواء في البالون', 1], ['⛱️', 'رمل الشاطئ', 1], ['🌴', 'ظل النخلة', 0], ['☀️', 'ضوء الشمس', 0]];
-    let found = 0;
-    $('stage').innerHTML = `<div class="scene"><div class="sun"></div><div class="dhow">⛵</div><div class="items">${items.map((x, k) => `<button class="it" data-k="${k}"><span class="e">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`;
-    $('stage').querySelectorAll('.it').forEach(b => b.onclick = () => {
-      const x = items[+b.dataset.k]; if (b.classList.contains('good')) return;
-      if (x[2]) {
-        b.classList.add('good'); found++; DANA.sfx.pop();
-        feedback('ok', `✔️ ${x[1]} مادة: ${x[1] === 'الهواء في البالون' ? 'الهواء لا نراه، لكنه يملأ البالون ويشغل حيزًا!' : 'له كتلة ويشغل حيزًا.'} (${found} من 5)`);
-        if (found === 5) { feedback('ok', '🌟 رائع! وجدت المواد الخمس.'); learned('المادة هي كل شيء له <b>كتلة</b> ويشغل <b>حيزًا</b>؛ حتى الهواء مادة. أما الظل والضوء فليسا مادة.'); }
-      } else {
-        b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400);
-        wrong(`هل تستطيع أن تمسك «${x[1]}» أو تضعه في صندوق؟`, `«${x[1]}» ليس مادة؛ لا نستطيع أن نمسكه، ولا يشغل حيزًا، وليس له كتلة.`);
-      }
-    });
+    speakNow('أهلًا بك على ساحل البحرين! نحن نعرف صفات الأشياء بـ<b>حواسنا الخمس</b>. اقرأ سؤال دانة، ثم اضغط <b>الحاسة</b> المناسبة.');
+    const senses = [['👁️', 'البصر'], ['✋', 'اللمس'], ['👂', 'السمع'], ['👃', 'الشم'], ['👅', 'التذوق']];
+    const qs = [['🐚', 'ما لون الصدفة؟', 0], ['🪸', 'هل حجر المرجان خشن أم ناعم؟', 1], ['🌊', 'هل صوت الموج عالٍ أم هادئ؟', 2], ['🐟', 'هل رائحة السمك قوية؟', 3], ['🧂', 'هل ماء البحر مالح؟', 4]];
+    let k = 0, found = 0;
+    function draw() {
+      const q = qs[k];
+      $('stage').innerHTML = `<div class="scene"><div class="sun"></div><div class="dhow">⛵</div><div class="items"><div class="it" style="min-width:220px"><span class="e">${q[0]}</span><b>${q[1]}</b> (${k + 1} من ${qs.length})</div></div>
+        <div class="items" style="padding-top:12px">${senses.map((x, i) => `<button class="it" data-i="${i}"><span class="e">${x[0]}</span>${x[1]}</button>`).join('')}</div></div>`;
+      $('stage').querySelectorAll('button.it').forEach(b => b.onclick = () => {
+        const i = +b.dataset.i;
+        if (i === q[2]) {
+          b.classList.add('good'); found++; DANA.sfx.pop(); errors = 0;
+          feedback('ok', `✔️ صحيح! نعرف ذلك بحاسة ${senses[i][1]}.`);
+          if (k < qs.length - 1) { k++; setTimeout(() => { clearFb(); draw(); }, 1300); }
+          else { feedback('ok', '🌟 رائع! استخدمت حواسك الخمس.'); learned('لكل صفة حاسة نعرفها بها: <b>اللون والشكل بالبصر</b>، و<b>الملمس باللمس</b>، والصوت بالسمع، والرائحة بالشم، والطعم بالتذوق.'); }
+        } else {
+          b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400);
+          wrong(`هل نعرف ذلك بحاسة ${senses[i][1]}؟ فكّر: أي جزء من جسمك يخبرك؟`, `الجواب: حاسة ${senses[q[2]][1]} ${senses[q[2]][0]}.`);
+        }
+      });
+    }
+    draw();
   }
 
   // ---------- المحطة 2: صندوق الحواس (فرز حسب الملمس) ----------
