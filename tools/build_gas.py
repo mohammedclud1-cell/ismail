@@ -50,6 +50,7 @@ function createDiagnosticForm() {
     item.setFeedbackForIncorrect(FormApp.createFeedback().setText('💡 ' + q.why).build());
     item.setHelpText('المهارة الفرعية ' + q.skill + ' • المستوى: ' + q.diff);
   });
+  try { if (form.setPublished) form.setPublished(true); } catch (e) { Logger.log('انشر النموذج يدويًا من زر Publish: ' + e); }
   Logger.log('رابط الاختبار للتلاميذ: ' + form.getPublishedUrl());
   Logger.log('رابط التحرير: ' + form.getEditUrl());
 }
