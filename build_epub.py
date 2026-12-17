@@ -417,8 +417,18 @@ def build():
         order = {"low": [1, 0, 3, 2], "mid": [2, 1, 0, 3], "high": [1, 2, 0, 3], "goal": [1, 3, 0, 2]}[k]
         asmt[k] = dict(stem=a["stem"], img=img, hint=a["hint"], options=[dict(t=a["options"][i][0], ok=a["options"][i][1], fb=a["options"][i][2]) for i in order])
     skills = {sk: txt for _, _, _, subs in PRIOR for sk, txt in subs}
-    W("OEBPS/js/data.js", "window.BOOK_DATA=" + json.dumps(dict(questions=diagnostic(), skills=skills, assess=asmt), ensure_ascii=False) + ";")
-    W("OEBPS/js/quiz.js", QUIZ_JS); W("OEBPS/js/assess.js", ASSESS_JS); W("OEBPS/js/speak.js", SPEAK_JS)
+    # بعض القارئات (ومنها عارض Calibre) تقرأ ملفات JS بترميز غربي لا UTF-8، فتتشوّه الحروف العربية فيها؛
+    # لذا تُكتب كل الحروف غير اللاتينية داخل ملفات JS برموز \uXXXX فتُقرأ صحيحة بأي ترميز.
+    def jsa(t):
+        out = []
+        for c in t:
+            o = ord(c)
+            if o < 128: out.append(c)
+            elif o < 0x10000: out.append("\\u%04x" % o)
+            else: o -= 0x10000; out.append("\\u%04x\\u%04x" % (0xD800 + (o >> 10), 0xDC00 + (o & 0x3FF)))
+        return "".join(out)
+    W("OEBPS/js/data.js", jsa("window.BOOK_DATA=" + json.dumps(dict(questions=diagnostic(), skills=skills, assess=asmt), ensure_ascii=False) + ";"))
+    W("OEBPS/js/quiz.js", jsa(QUIZ_JS)); W("OEBPS/js/assess.js", jsa(ASSESS_JS)); W("OEBPS/js/speak.js", jsa(SPEAK_JS))
     shutil.copy(os.path.join(ROOT, "site/assets/media/goal_demo.mp4"), os.path.join(tmp, "OEBPS/media/goal_demo.mp4"))
     for fn in ["baloo-bhaijaan2.woff2", "tajawal-400.woff2", "tajawal-700.woff2"]:
         shutil.copy(os.path.join(ROOT, "site/assets/fonts", fn), os.path.join(tmp, "OEBPS/fonts", fn))
