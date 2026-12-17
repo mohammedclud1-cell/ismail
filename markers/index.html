@@ -6,6 +6,8 @@
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
   .cards figure{margin:0;background:#fff;border-radius:18px;padding:10px;box-shadow:var(--shadow);text-align:center}
   .cards img{width:100%;height:auto;border-radius:12px}
+  .cards.pair{grid-template-columns:1fr 1fr;max-width:820px;margin:0 auto}
+  .pairs{display:flex;flex-wrap:wrap;gap:8px}.pairs .btn.on{background:var(--lagoon);color:#fff}
   @media print{.noprint{display:none}.topbar{display:none}body{background:#fff}.cards{grid-template-columns:1fr 1fr;gap:8mm}.cards figure{box-shadow:none;break-inside:avoid;padding:0}.wrap{padding:0}}
 </style></head>
 <body>
@@ -16,11 +18,36 @@
     <p>اطبع البطاقات الأربع بالألوان (يفضل ورق مقوى بحجم A4 — بطاقتان في الصفحة)، أو اعرضها على شاشة الحاسوب، ثم افتح <a href="../goal/">نشاط الواقع المعزز</a> على الجوال ووجّه الكاميرا إليها.</p>
     <p>✅ نصائح: إضاءة جيدة • لا تثنِ البطاقة • ضع البطاقتين متجاورتين على الطاولة • أبعد الجوال حتى ترى البطاقتين كاملتين.</p>
     <button class="btn" onclick="print()">🖨️ طباعة البطاقات</button>
+    <p><b>📺 للعرض على شاشة الحاسوب:</b> اختر المهمة لتظهر بطاقتاها فقط متجاورتين وكبيرتين:</p>
+    <p class="pairs">
+      <button class="btn ghost small" data-p="1,4">المهمة 1: البالون + كرة الحديد</button>
+      <button class="btn ghost small" data-p="2,3">المهمة 2: الإسفنجة + الحجر</button>
+      <button class="btn ghost small" data-p="1,2">المهمة 3: البالون + الإسفنجة</button>
+      <button class="btn ghost small" data-p="4,3">المهمة 4: كرة الحديد + الحجر</button>
+      <button class="btn ghost small" data-p="2,4">المهمة 5: الإسفنجة + كرة الحديد</button>
+      <button class="btn ghost small" data-p="">كل البطاقات</button>
+    </p>
   </div>
   <div class="cards">
-    <figure><img src="cards/1_balloon.png" alt="بطاقة 1: البالون المنفوخ"></figure>
-    <figure><img src="cards/2_sponge.png" alt="بطاقة 2: الإسفنجة البحرية"></figure>
-    <figure><img src="cards/3_stone.png" alt="بطاقة 3: حجر الغوّاص"></figure>
-    <figure><img src="cards/4_iron.png" alt="بطاقة 4: كرة الحديد الصغيرة"></figure>
+    <figure data-n="1"><img src="cards/1_balloon.png" alt="بطاقة 1: البالون المنفوخ"></figure>
+    <figure data-n="2"><img src="cards/2_sponge.png" alt="بطاقة 2: الإسفنجة البحرية"></figure>
+    <figure data-n="3"><img src="cards/3_stone.png" alt="بطاقة 3: حجر الغوّاص"></figure>
+    <figure data-n="4"><img src="cards/4_iron.png" alt="بطاقة 4: كرة الحديد الصغيرة"></figure>
   </div>
-</main></body></html>
+</main>
+<script>
+(function () {
+  const cards = document.querySelector('.cards');
+  function show(p) {
+    const ns = p ? p.split(',') : null;
+    document.querySelectorAll('.cards figure').forEach(f => { f.style.display = !ns || ns.includes(f.dataset.n) ? '' : 'none'; });
+    cards.classList.toggle('pair', !!ns);
+    document.querySelectorAll('.pairs button').forEach(b => b.classList.toggle('on', b.dataset.p === (p || '')));
+    if (ns) cards.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    history.replaceState(null, '', p ? '?pair=' + p : location.pathname);
+  }
+  document.querySelectorAll('.pairs button').forEach(b => b.onclick = () => show(b.dataset.p));
+  show(new URLSearchParams(location.search).get('pair') || '');
+})();
+</script>
+</body></html>
