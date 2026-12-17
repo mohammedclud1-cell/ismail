@@ -9,4 +9,4 @@
 7. أعد البناء: `GFORM_URL="رابط النموذج" ./build_all.sh https://mohammedclud1-cell.github.io/ismail/`.
 8. 📷 التقط لقطتين للتوثيق: النموذج مفتوحًا (سؤال مصوّر)، ونتيجة إرسال تجريبي بحسابك.
 
-**رابط النموذج الحالي:** لم يُنشأ (اختياري — الاختبار الإلكتروني الرسمي هو نسخة الموقع: https://mohammedclud1-cell.github.io/ismail/diagnostic/)
+**رابط النموذج الحالي:** لم يُنشأ بعد — مطلوب (طلب أستاذ المقرر Google Forms). النسخة الاحتياطية على الموقع: https://mohammedclud1-cell.github.io/ismail/diagnostic/

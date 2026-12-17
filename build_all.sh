@@ -4,6 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 BASE="${1:-}"
+if [ -z "${GFORM_URL:-}" ] && [ -f gform_url.txt ]; then export GFORM_URL="$(tr -d '[:space:]' < gform_url.txt)"; fi
 TPL="00_تعليمات_المشروع_وقائمة_التحقق/نموذج_خطة_الدرس_الأصلي.docx"
 python3 build_site.py
 python3 tools/build_gas.py "$BASE"
