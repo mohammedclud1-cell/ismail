@@ -21,12 +21,10 @@
 19. Google. (n.d.). Forms service: Apps Script [Technical documentation]. Google for Developers. https://developers.google.com/apps-script/reference/forms
 20. Goyal, K. (n.d.). Calibre: E-book management (Version 7+) [Computer software]. https://calibre-ebook.com
 21. W3C. (n.d.). EPUBCheck (Version 5.1.0) [Computer software]. GitHub. https://github.com/w3c/epubcheck
-22. python-openxml. (n.d.). python-docx [Computer software]. GitHub. https://github.com/python-openxml/python-docx
-23. Microsoft. (n.d.). Playwright [Computer software]. https://playwright.dev
-24. GitHub. (n.d.). GitHub Pages documentation. https://docs.github.com/en/pages
-25. Ek Type. (n.d.). Baloo Bhaijaan 2 [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Baloo+Bhaijaan+2
-26. Boutros Fonts. (n.d.). Tajawal [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Tajawal
-27. الصور والرسوم (الشخصيات، والبطاقات، وأشكال الأسئلة، والغلاف) وُلِّدت بأداة Claude بصيغة SVG خاصة بالمشروع، والمؤثرات الصوتية مولَّدة عبر Web Audio API، والتعليق الصوتي عبر Web Speech API في متصفح المستخدم؛ لذا لا توجد صور أو أصوات مأخوذة من مصادر خارجية، عدا صفحات كتاب الطالب (ص 72 و77 و78) المذكورة في مرجع الكتاب.
-28. Anthropic. (2026). Claude [Large language model]. https://claude.ai — استُعين به في تصميم الدرس الرقمي وبنائه وتوليد صوره ورسومه، وراجع الطالب المخرجات وعدّلها وتحقق منها.
+22. GitHub. (n.d.). GitHub Pages documentation. https://docs.github.com/en/pages
+23. Ek Type. (n.d.). Baloo Bhaijaan 2 [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Baloo+Bhaijaan+2
+24. Boutros Fonts. (n.d.). Tajawal [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Tajawal
+25. الصور والرسوم (الشخصيات، والبطاقات، وأشكال الأسئلة، والغلاف) وُلِّدت بأداة Claude بصيغة SVG خاصة بالمشروع، والمؤثرات الصوتية مولَّدة عبر Web Audio API، والتعليق الصوتي عبر Web Speech API في متصفح المستخدم؛ لذا لا توجد صور أو أصوات مأخوذة من مصادر خارجية، عدا صفحات كتاب الطالب (ص 72 و77 و78) المذكورة في مرجع الكتاب.
+26. Anthropic. (2026). Claude [Large language model]. https://claude.ai — استُعين به في تصميم الدرس الرقمي وبنائه وتوليد صوره ورسومه، وراجع الطالب المخرجات وعدّلها وتحقق منها.
 
 > تحقّقتُ من وجود المراجع العلمية ومعرّفات DOI عبر البحث (Crossref/الناشر/موقع المجلة). مراجع البرمجيات بلا سنة إصدار مؤكدة كُتبت (n.d.). دليل المعلم لم يُدرج لأنه لم يُطّلع عليه؛ إن استُخدم فأضفه بالصيغة نفسها لكتاب الطالب.

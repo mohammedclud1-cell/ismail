@@ -483,8 +483,6 @@ REFERENCES = [
   "Google. (n.d.). Forms service: Apps Script [Technical documentation]. Google for Developers. https://developers.google.com/apps-script/reference/forms",
   "Goyal, K. (n.d.). Calibre: E-book management (Version 7+) [Computer software]. https://calibre-ebook.com",
   "W3C. (n.d.). EPUBCheck (Version 5.1.0) [Computer software]. GitHub. https://github.com/w3c/epubcheck",
-  "python-openxml. (n.d.). python-docx [Computer software]. GitHub. https://github.com/python-openxml/python-docx",
-  "Microsoft. (n.d.). Playwright [Computer software]. https://playwright.dev",
   "GitHub. (n.d.). GitHub Pages documentation. https://docs.github.com/en/pages",
   # — الخطوط والصور والأصوات —
   "Ek Type. (n.d.). Baloo Bhaijaan 2 [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Baloo+Bhaijaan+2",
