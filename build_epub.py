@@ -2,7 +2,7 @@
 """يبني الكتاب الإلكتروني التفاعلي EPUB3 لمشروع «دانة وبحر المادة».
 الاستخدام:  python3 build_epub.py https://USER.github.io/REPO/
 (الرابط هو عنوان الموقع بعد نشره على GitHub Pages)"""
-import os, sys, json, zipfile, html, uuid, datetime, glob, shutil
+import os, re, sys, json, zipfile, html, uuid, datetime, glob, shutil
 from content import *
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -82,14 +82,18 @@ P(F["assignment"], "بيانات التكليف", f'''
 
 # 3) بيانات الدرس
 book_imgs = sorted(glob.glob(os.path.join(ROOT, "book_pages", "*.png")) + glob.glob(os.path.join(ROOT, "book_pages", "*.jpg")))[:3]
-imgs_html = "".join(f'<figure><img src="../images/book_{i+1}{os.path.splitext(p)[1]}" alt="صفحة الدرس {i+1} من كتاب الطالب"/><figcaption>صفحة {i+1} من درس «{E(LESSON["title"])}» كما تظهر في كتاب الطالب</figcaption></figure>' for i, p in enumerate(book_imgs))
+def _pg(p, i):
+    m = re.search(r"(\d+)", os.path.basename(p)); return f"ص {int(m.group(1))}" if m else f"صفحة {i+1}"
+imgs_html = "".join(f'<figure><img src="../images/book_{i+1}{os.path.splitext(p)[1]}" alt="{_pg(p, i)} من درس المادة وقياسها في كتاب الطالب"/><figcaption>{_pg(p, i)} من درس «{E(LESSON["title"])}» كما تظهر في كتاب الطالب</figcaption></figure>' for i, p in enumerate(book_imgs))
 if not imgs_html:
     imgs_html = '<div class="box note"><p>📌 [ضع هنا لقطات صفحات الدرس من كتاب الطالب — صفحة إلى 3 صفحات، في مجلد book_pages ثم أعد البناء]</p></div>'
 P(F["lesson"], "بيانات الدرس الرقمي", f'''
 <h1>📘 بيانات الدرس الرقمي</h1>
 {table(["البيان", "التفاصيل"], [["الكتاب المدرسي", E(LESSON["book"])], ["المادة", E(LESSON["subject"])], ["الصف والمرحلة", E(LESSON["grade"])],
-  ["عنوان الوحدة", E(LESSON["unit"])], ["عنوان الدرس", E(LESSON["title"])], ["رابط الكتاب", f'<span class="url" dir="ltr">{E(LESSON["book_url"])}</span>']])}
+  ["عنوان الوحدة", E(LESSON["unit"])], ["عنوان الدرس", E(LESSON["title"])], ["موقعه في الكتاب", E(LESSON["chapter"] + "، " + LESSON["pages"])], ["رابط الكتاب", f'<span class="url" dir="ltr">{E(LESSON["book_url"])}</span>']])}
 <h2>صورة الدرس كما يظهر في كتاب المقرر</h2>{imgs_html}
+<h2>مطابقة المحتوى مع كتاب الطالب</h2>{table(["الصفحة", "ما في الكتاب", "توظيفه في الدرس الرقمي"], [["ص " + a, E(b), E(c)] for a, b, c in BOOK_ALIGN])}
+<p><b>حدود الهدف:</b> {E(BOOK_SCOPE)}</p>
 <h2>المفاهيم الجديدة</h2><p class="chips">{"".join(f'<span class="chip">{E(c)}</span>' for c in NEW_CONCEPTS)}</p>''', "acad")
 
 # 4) الهدف

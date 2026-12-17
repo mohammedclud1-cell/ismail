@@ -34,6 +34,7 @@ txt = "\n".join(z.read(n).decode("utf-8") for n in z.namelist() if n.endswith(".
 res.append(ok(len([n for n in z.namelist() if n.startswith("OEBPS/text/")]) == 19, "الكتاب: 19 صفحة وفق الترتيب المطلوب"))
 for need, m in [(html_ := OBJECTIVE[:40], "الهدف"), ("محك الحكم على تحقق الهدف", "المحك"), ("آلية دعم التلميذ", "آلية الدعم"), ("assess/low.html", "رابط تقييم المنخفض"), ("assess/goal.html", "رابط تقييم الهدف"), ("goal_demo.mp4", "الفيديو"), ("goal360/", "رابط الجولة 360°"), ("تطبيق TPACK على الاختبار التشخيصي", "TPACK التشخيص"), ("banner acad", "تمييز أكاديمي"), ("banner stu", "تمييز التلميذ"), ("APA 7", "المراجع")]:
     res.append(ok(need in txt, "الكتاب يتضمن: " + m))
+res.append(ok("مطابقة المحتوى مع كتاب الطالب" in txt and "book_1.jpg" in txt and len(BOOK_ALIGN) == 8, "الكتاب يتضمن مطابقة صفحات الدرس (ص 72–79) وصورها"))
 res.append(ok(os.path.getsize(ep) < 10 * 1024 * 1024, f"حجم الكتاب {os.path.getsize(ep)/1024/1024:.2f} م.ب < 10"))
 doc = "\n".join(p.text for p in Document(glob.glob(R + "/docs/ملف_التوثيق_*.docx")[0]).paragraphs)
 for n in range(1, 17): res.append(ok(f"{n}. " in doc, f"التوثيق: القسم {n}"))
