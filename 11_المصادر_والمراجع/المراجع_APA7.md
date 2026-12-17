@@ -26,7 +26,7 @@
 24. GitHub. (n.d.). GitHub Pages documentation. https://docs.github.com/en/pages
 25. Ek Type. (n.d.). Baloo Bhaijaan 2 [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Baloo+Bhaijaan+2
 26. Boutros Fonts. (n.d.). Tajawal [Typeface; SIL Open Font License]. Google Fonts. https://fonts.google.com/specimen/Tajawal
-27. الصور والرسوم (الشخصيات، والبطاقات، وأشكال الأسئلة، والغلاف) رُسمت برمجيًا بصيغة SVG ضمن المشروع، والمؤثرات الصوتية مولَّدة برمجيًا عبر Web Audio API، والتعليق الصوتي عبر Web Speech API في متصفح المستخدم؛ لذا لا توجد صور أو أصوات مأخوذة من مصادر خارجية.
-28. Anthropic. (2026). Claude [Large language model]. https://claude.ai — استُخدم في المساعدة على البرمجة وصياغة المسودات، وراجع الطالب المخرجات وعدّلها وتحقق منها.
+27. الصور والرسوم (الشخصيات، والبطاقات، وأشكال الأسئلة، والغلاف) وُلِّدت بأداة Claude بصيغة SVG خاصة بالمشروع، والمؤثرات الصوتية مولَّدة عبر Web Audio API، والتعليق الصوتي عبر Web Speech API في متصفح المستخدم؛ لذا لا توجد صور أو أصوات مأخوذة من مصادر خارجية، عدا صفحات كتاب الطالب (ص 72 و77 و78) المذكورة في مرجع الكتاب.
+28. Anthropic. (2026). Claude [Large language model]. https://claude.ai — استُعين به في تصميم الدرس الرقمي وبنائه وتوليد صوره ورسومه، وراجع الطالب المخرجات وعدّلها وتحقق منها.
 
 > تحقّقتُ من وجود المراجع العلمية ومعرّفات DOI عبر البحث (Crossref/الناشر/موقع المجلة). مراجع البرمجيات بلا سنة إصدار مؤكدة كُتبت (n.d.). دليل المعلم لم يُدرج لأنه لم يُطّلع عليه؛ إن استُخدم فأضفه بالصيغة نفسها لكتاب الطالب.

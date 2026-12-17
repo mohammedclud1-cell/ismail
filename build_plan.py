@@ -225,6 +225,20 @@ for i, g in enumerate(groups):
     fill(t2.rows[2 + len(phases) + i].cells[0], g, 9)
 fill(t2.rows[0].cells[0], ["المحتوى — مدة الحصة 45 دقيقة"])
 
+# ---------- ملحق: جدول الفاقد التعليمي لكل مسار ----------
+def _tbl_rtl(tb):
+    tp = tb._tbl.tblPr
+    if tp.find(qn("w:bidiVisual")) is None: tp.append(OxmlElement("w:bidiVisual"))
+hp = d.add_paragraph(); rtl_par(hp); add_run(hp, "ملحق: جدول الفاقد التعليمي والمعالجة في كل مسار (يحدده الاختبار التشخيصي قبل الدرس)", True, 12)
+for key, ttl in [("low", "مسار الساحل (أقل من 25 درجة)"), ("mid", "مسار الهِير (25–75 درجة)"), ("high", "مسار الأعماق (أكثر من 75 درجة) — إثراء")]:
+    sp = d.add_paragraph(); rtl_par(sp); add_run(sp, ttl, True, 11)
+    head = ["المهارة السابقة", "الفرعية", "الفاقد التعليمي المتوقع" if key != "high" else "الفاقد", "المهارة المستهدفة", "المعالجة في النشاط"]
+    tb = d.add_table(rows=1, cols=5); tb.style = "Table Grid"; _tbl_rtl(tb)
+    for c, h in zip(tb.rows[0].cells, head): fill(c, [(h, True)], 9)
+    for row in Pp[key]["table"]:
+        cells = tb.add_row().cells
+        for c, v in zip(cells, row): fill(c, [v], 9)
+
 name = os.path.join(OUT, "خطة_الدرس_المادة_وقياسها_إسماعيل_القشار.docx")
 d.save(name); print("saved", name)
 subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", OUT, name], check=True, capture_output=True)
