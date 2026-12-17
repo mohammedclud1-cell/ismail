@@ -128,7 +128,7 @@ W(2, "خطوات_Google_Forms.md", f"""
 7. أعد البناء: `GFORM_URL="رابط النموذج" ./build_all.sh {BASE if HAS else 'https://USER.github.io/REPO/'}`.
 8. 📷 التقط لقطتين للتوثيق: النموذج مفتوحًا (سؤال مصوّر)، ونتيجة إرسال تجريبي بحسابك.
 
-**رابط النموذج الحالي:** {GFORM or "لم يُنشأ بعد — مطلوب (طلب أستاذ المقرر Google Forms). النسخة الاحتياطية على الموقع: " + U("diagnostic/")}
+**رابط النموذج الحالي:** {GFORM or "لم يُنشأ (اختياري) — الاختبار التشخيصي المعتمد هو اختبار الموقع: " + U("diagnostic/")}
 """)
 CP(os.path.join(ROOT, "google-forms/create_diagnostic_form.gs"), 2)
 os.makedirs(os.path.join(D[K[2]], "صور_الأسئلة"), exist_ok=True)
