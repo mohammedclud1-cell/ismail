@@ -301,7 +301,6 @@ for url, what in [("", "الصفحة الرئيسة للرحلة"), ("diagnostic
     P("• " + what + ":", True); LTR(U(url))
 if GFORM: P("• الاختبار التشخيصي على Google Forms:", True); LTR(GFORM)
 if not HAS: P("ملاحظة: الروابط أعلاه ستُستبدل تلقائيًا برابط GitHub Pages الحقيقي عند إعادة البناء بالأمر: ./build_all.sh https://USER.github.io/REPO/", False, 10, "8A5A3B")
-NEED("صفحة إعدادات GitHub Pages للمستودع وفيها رابط الموقع المنشور.", "هنا.", "نشر الموقع على GitHub Pages.")
 
 # ---------------- 13 ----------------
 H("13. التصدير والفحص")
