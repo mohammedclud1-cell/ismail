@@ -43,13 +43,13 @@
 <div id="panel"><div class="handle" id="handle"><h3 id="ptitle">التعليمات</h3><button class="btn ghost small" id="tog" aria-label="تصغير">▾</button></div><div id="pbody"></div></div>
 
 <a-scene renderer="colorManagement:true;antialias:true" background="color:#3b2a1d"
-  vr-mode-ui="enabled:true" loading-screen="dotsColor:#E8B53A;backgroundColor:#0B3C5D" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+  vr-mode-ui="enabled:true" loading-screen="dotsColor:#E8B53A;backgroundColor:#0B3C5D" cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .clickable">
   <a-entity light="type: ambient; color: #ffe8c4; intensity: 0.8"></a-entity>
   <a-entity light="type: point; color: #ffd28a; intensity: 1.2; distance: 12" position="0 3 0"></a-entity>
 
   <a-entity id="rig">
     <a-entity camera look-controls="reverseMouseDrag:false; magicWindowTrackingEnabled:true" position="0 1.6 0" wasd-controls="enabled:false">
-      <a-entity cursor="fuse:true; fuseTimeout:1500" raycaster="objects: .clickable; far: 20" position="0 0 -1"
+      <a-entity cursor="fuse:true; fuseTimeout:1500" raycaster="objects: .clickable; far: 20; enabled: false" position="0 0 -1"
         geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02" material="color:#E8B53A; shader:flat" visible="false" id="gaze"></a-entity>
     </a-entity>
   </a-entity>
@@ -93,10 +93,10 @@
 
   function shape(o) {
     // أشكال تقريبية: الحجم الظاهري يتناسب مع الحجم الحقيقي
-    if (o.id === 'balloon') return `<a-sphere radius="0.42" color="${o.color}" position="0 1.45 0"></a-sphere><a-cylinder radius="0.006" height="0.4" color="#fff" position="0 0.88 0"></a-cylinder>`;
-    if (o.id === 'sponge') return `<a-box width="0.36" height="0.22" depth="0.26" color="${o.color}" position="0 1.15 0" material="roughness:1"></a-box>`;
-    if (o.id === 'stone') return `<a-dodecahedron radius="0.17" color="${o.color}" position="0 1.2 0"></a-dodecahedron>`;
-    return `<a-sphere radius="0.085" color="${o.color}" metalness="0.8" roughness="0.3" position="0 1.1 0"></a-sphere>`;
+    if (o.id === 'balloon') return `<a-sphere class="clickable" radius="0.42" color="${o.color}" position="0 1.45 0"></a-sphere><a-cylinder class="clickable" radius="0.006" height="0.4" color="#fff" position="0 0.88 0"></a-cylinder>`;
+    if (o.id === 'sponge') return `<a-box class="clickable" width="0.36" height="0.22" depth="0.26" color="${o.color}" position="0 1.15 0" material="roughness:1"></a-box>`;
+    if (o.id === 'stone') return `<a-dodecahedron class="clickable" radius="0.17" color="${o.color}" position="0 1.2 0"></a-dodecahedron>`;
+    return `<a-sphere class="clickable" radius="0.085" color="${o.color}" metalness="0.8" roughness="0.3" position="0 1.1 0"></a-sphere>`;
   }
 
   function build() {
@@ -106,14 +106,15 @@
       const e = document.createElement('a-entity');
       e.setAttribute('position', `${x} 0 ${z}`); e.setAttribute('rotation', `0 ${ry} 0`);
       e.innerHTML = `<a-box position="0 0.5 0" width="1.4" height="1" depth="0.8" color="#8A5A3B"></a-box>
-        <a-entity class="clickable obj" data-id="${o.id}" animation__h="property: scale; startEvents: mouseenter; to: 1.12 1.12 1.12; dur: 200" animation__o="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 200">${shape(o)}</a-entity>
-        <a-plane class="arlabel" position="0 2.15 0" width="1.6" height="0.38" data-text="${o.name} — اضغطني" data-size="44"></a-plane>`;
+        <a-entity class="obj" data-id="${o.id}" animation__h="property: scale; startEvents: mouseenter; to: 1.12 1.12 1.12; dur: 200" animation__o="property: scale; startEvents: mouseleave; to: 1 1 1; dur: 200">${shape(o)}</a-entity>
+        <a-plane class="arlabel clickable lbl" data-id="${o.id}" position="0 2.15 0" width="1.6" height="0.38" data-text="${o.name} — اضغطني" data-size="44"></a-plane>`;
       t.appendChild(e);
     });
     const b = $('beams');
     for (let i = -4; i <= 4; i += 1) { const c = document.createElement('a-cylinder'); c.setAttribute('radius', 0.06); c.setAttribute('height', 10); c.setAttribute('rotation', '0 0 90'); c.setAttribute('position', `0 3.9 ${i}`); c.setAttribute('color', '#6b4428'); b.appendChild(c); }
     document.querySelectorAll('.arlabel').forEach(el => paint(el, el.dataset.text));
-    document.querySelectorAll('.obj').forEach(el => el.addEventListener('click', () => pick(el.dataset.id)));
+    document.querySelectorAll('.obj, .lbl').forEach(el => el.addEventListener('click', () => pick(el.dataset.id)));
+    document.querySelectorAll('[raycaster]').forEach(el => el.components.raycaster && el.components.raycaster.refreshObjects());
   }
 
   function chips() { $('chips').innerHTML = D.ar_objects.map(o => `<span class="chip ${seen.has(o.id) ? 'on' : ''}">${o.name.split(' ')[0]}</span>`).join(''); }
@@ -151,8 +152,8 @@
   const scene = document.querySelector('a-scene');
   const start = async () => { try { await document.fonts.load('700 40px Tajawal'); } catch (e) {} build(); chips(); };
   scene.hasLoaded ? start() : scene.addEventListener('loaded', start);
-  scene.addEventListener('enter-vr', () => { $('gaze').setAttribute('visible', true); $('panel').classList.add('min'); });
-  scene.addEventListener('exit-vr', () => $('gaze').setAttribute('visible', false));
+  scene.addEventListener('enter-vr', () => { $('gaze').setAttribute('visible', true); $('gaze').setAttribute('raycaster', 'enabled', true); $('panel').classList.add('min'); });
+  scene.addEventListener('exit-vr', () => { $('gaze').setAttribute('visible', false); $('gaze').setAttribute('raycaster', 'enabled', false); });
   DANA.danaSays($('dana'), 'في الدكان سنمرّ بثلاث خطوات: <b>توقّع</b> هنا، ثم <b>لاحظ وقارن</b> بالواقع المعزز، ثم <b>فسّر</b>.');
   $('go').onclick = () => { $('intro').remove(); panel('🗺️ ابحث عن الأجسام الأربعة', '<p>أمامك جسم، وعن يمينك جسم، وخلفك جسم، وعن يسارك جسم. اضغط كل واحد منها.</p>'); };
   window.__tour = { pick, predForm, save, seen };
