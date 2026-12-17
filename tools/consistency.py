@@ -16,10 +16,10 @@ res.append(ok(ds == sorted(ds), "الأسئلة مرتبة من السهل إل�
 A = [PATHS[k]["assess"] for k in ["low", "mid", "high"]] + [GOAL["assess"]]
 res.append(ok(all(len(a["options"]) == 4 and sum(o[1] for o in a["options"]) == 1 for a in A), "4 تقييمات (سؤال واحد لكل مسار + الهدف) بأربعة بدائل وإجابة صحيحة واحدة"))
 res.append(ok(all(o[2] for a in A for o in a["options"]), "تغذية راجعة لكل بديل في كل تقييم"))
-res.append(ok(len(AR_MISSIONS) == 5 and "4" in GOAL["criterion"]["rule"] and "5" in OBJECTIVE, "الهدف (4 من 5) = مهام WebAR الخمس = المحك"))
+res.append(ok(len(AR_MISSIONS) == 5 and "4" in GOAL["criterion"]["rule"] and "5" in GOAL["criterion"]["rule"] and "صحيحة" in OBJECTIVE, "محك الهدف (4 من 5) = مهام WebAR الخمس"))
 res.append(ok("كتلة" in GOAL["assess"]["stem"] or "أثقل" in GOAL["assess"]["stem"], "سؤال الهدف يقيس فعل الهدف (الحكم على الكتلة مقابل الحجم)"))
 res.append(ok(OBJECTIVE.startswith("أن يقارن") and OBJECTIVE.count("ويستنتج") == 0 and OBJECTIVE.count(" أن ي") == 0, "هدف واحد بفعل واحد (يقارن) من مستوى التحليل"))
-res.append(ok("التحليل" in OBJECTIVE_LEVEL and "360" in OBJECTIVE and "الواقع المعزز" in OBJECTIVE, "للهدف تقنية غامرة 360° + الواقع المعزز"))
+res.append(ok("التحليل" in OBJECTIVE_LEVEL and "360" in GOAL["tech"] and "الواقع المعزز" in GOAL["tech"] and "التجربة" in OBJECTIVE, "الهدف مبني على التجربة بتقنية غامرة 360° + الواقع المعزز"))
 codes = {sk for _, _, _, ss in PRIOR for sk, _ in ss}
 res.append(ok(all(any(c in x for c in codes) for k in ["low", "mid"] for x in PATHS[k]["skills"]), "مهارات المسارين المنخفض والمتوسط من المهارات السابقة فقط (قبل الدرس)"))
 p2 = open(R + "/site/path2/index.html", encoding="utf-8").read()
