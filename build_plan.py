@@ -166,12 +166,66 @@ phases.append(dict(time="5 د", obj=GOALOBJ,
   ("محك تحقق الهدف (معيار الإتقان):", True), cr["rule"], ("مستويات الأداء:", True)] + [f"{a}: {b} — {c}" for a, b, c in cr["levels"]] + [
   ("آلية الدعم لمن لم يحقق الهدف:", True)] + [f"{i+1}. {x}" for i, x in enumerate(G["support"])]))
 
-tmpl = row._tr
-for i in range(1, len(phases)):
-    t2.rows[1 + i]._tr.addnext(copy.deepcopy(tmpl))
-for i, ph in enumerate(phases):
-    r = t2.rows[2 + i]
-    fill(r.cells[0], ph["ev"], 9); fill(r.cells[1], ph["proc"], 9); fill(r.cells[2], ph["mat"], 9); fill(r.cells[3], ph["obj"], 9); fill(r.cells[4], [ph["time"]], 9)
+# ---------- ترتيب الجدول: ما قبل الهدف أولًا (صفوف عرضية فوق عناوين الأعمدة)، ثم الهدف الوحيد ----------
+from docx.shared import RGBColor
+RED_TR, WHITE_TR, HEAD_TR = t2.rows[0]._tr, t2.rows[3]._tr, t2.rows[1]._tr
+def _strip_ids(tr):
+    for el in tr.iter():
+        for a in list(el.attrib):
+            if a.endswith("}paraId") or a.endswith("}textId"): del el.attrib[a]
+    return tr
+def _new_row(src, after):
+    tr = _strip_ids(copy.deepcopy(src)); after.addnext(tr); return tr
+def _cell(tr):
+    from docx.table import _Row
+    return _Row(tr, t2).cells[0]
+def fill_red(tr, text):
+    c = _cell(tr); fill(c, [(text, True)], 11)
+    for p in c.paragraphs:
+        p.alignment = 1
+        for r in p.runs: r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+
+# التمهيد والتهيئة منفصلة عن الاختبار التشخيصي
+ph1 = phases[0]; k = next(i for i, x in enumerate(ph1["proc"]) if isinstance(x, tuple) and x[0].startswith("قبل الدرس (1)"))
+warm = dict(time="2 د", proc=[("التمهيد والتهيئة: سؤال الطوّاش", True)] + ph1["proc"][1:k],
+            mat=[("أولًا: الاستراتيجيات", True), "الأسئلة المثيرة للتفكير وربط الدرس بخبرة التلميذ.", ("ثانيًا: التقنيات والأدوات", True), "شاشة عرض وصورة الطوّاش أمام بالون كبير وكرة حديد صغيرة.", "كتاب الطالب ص 72 «أنظر وأتساءل»."],
+            ev=[("تقويم قبلي شفهي", True), "سيستمع المعلم إلى توقعات التلاميذ ليعرف من يحكم على الأشياء بمظهرها («الأكبر هو الأثقل»)، دون أن يصحح الآن؛ فالهدف سيكشف ذلك بالأدلة."])
+diag = dict(time="8 د", proc=[(ph1["proc"][k][0].replace("قبل الدرس (1): ", ""), True)] + ph1["proc"][k+1:], mat=ph1["mat"], ev=ph1["ev"])
+pre = [warm, diag] + phases[1:4]
+for p_ in phases[1:4]: p_["proc"][0] = (p_["proc"][0][0].replace("قبل الدرس (2): ", ""), True)
+goal_ph = phases[4:]
+
+def block(ph, n):
+    return ([(f"{n}. {ph['proc'][0][0]} — الزمن: {ph['time']}", True), ("الإجراءات والأنشطة:", True)] + ph["proc"][1:] +
+            [("المواد التعليمية/ الاستراتيجيات التعليمية:", True)] + [x for x in ph["mat"]] + [("تقييم التعلم/ التقويم من أجل التعلم:", True)] + ph["ev"])
+
+prev = RED_TR
+fill_red(prev, "المحتوى — مدة الحصة 45 دقيقة")
+r = _new_row(RED_TR, prev); fill_red(r, "أولًا: قبل الهدف — التمهيد والتهيئة، والاختبار التشخيصي، والمسارات الثلاث (20 دقيقة) — لا تُصاغ لها أهداف؛ فهي تمهّد للهدف الوحيد"); prev = r
+from docx.table import _Row
+def _merge23(tr):
+    rr = _Row(tr, t2); m = rr.cells[2].merge(rr.cells[3]); return _Row(tr, t2)
+# عناوين أعمدة قسم ما قبل الهدف (بلا عمود أهداف)
+r = _new_row(HEAD_TR, prev); hr = _merge23(r)
+for c, h in zip((hr.cells[0], hr.cells[1], hr.cells[2], hr.cells[4]), ("تقييم التعلم/ التقويم من أجل التعلم", "الإجراءات والأنشطة", "المواد التعليمية/ الاستراتيجيات التعليمية", "الزمن")):
+    fill(c, [(h, True)], 10)
+    for p in c.paragraphs: p.alignment = 1
+prev = r
+for n, ph in enumerate(pre, 1):
+    r = _new_row(row._tr, prev); rr = _merge23(r)
+    fill(rr.cells[0], ph["ev"], 9); fill(rr.cells[1], [(f"{n}. " + ph["proc"][0][0], True)] + ph["proc"][1:], 9)
+    fill(rr.cells[2], ph["mat"], 9); fill(rr.cells[4], [ph["time"]], 9); prev = r
+r = _new_row(RED_TR, prev); fill_red(r, "ثانيًا: الهدف التعليمي الوحيد وأنشطته (25 دقيقة)")
+# صفوف الهدف: صف الإدخال الأصلي (row) ونسخ منه
+for i in range(1, len(goal_ph)):
+    row._tr.addnext(copy.deepcopy(row._tr))
+hi = [i for i, rr in enumerate(t2.rows) if rr._tr is HEAD_TR][0]
+grows = t2.rows[hi + 1: hi + 1 + len(goal_ph)]
+for rr, ph in zip(grows, goal_ph):
+    fill(rr.cells[0], ph["ev"], 9); fill(rr.cells[1], ph["proc"], 9); fill(rr.cells[2], ph["mat"], 9); fill(rr.cells[4], [ph["time"]], 9)
+oc = grows[0].cells[3].merge(grows[-1].cells[3])
+fill(oc, [("الهدف التعليمي:", True), OBJECTIVE, ("مستوى بلوم:", True), OBJECTIVE_LEVEL + " (من المستويات العليا)."], 10)
+FIRST_BIG = hi + 1 + len(goal_ph)
 
 # ---------- الصف الأخير: الأقسام الستة كما في نموذج الطالب ----------
 TP = G["tpack"]
@@ -226,12 +280,11 @@ groups = []
 for x in big:
     if isinstance(x, tuple) and x[0].split(":")[0] in ("أولًا", "ثانيًا", "ثالثًا", "رابعًا", "خامسًا", "سادسًا"): groups.append([x])
     else: groups[-1].append(x)
-last = t2.rows[2 + len(phases)]._tr
+last = t2.rows[FIRST_BIG]._tr
 for g in groups[1:]:
     nr = copy.deepcopy(last); t2._tbl.append(nr)
 for i, g in enumerate(groups):
-    fill(t2.rows[2 + len(phases) + i].cells[0], g, 9)
-fill(t2.rows[0].cells[0], ["المحتوى — مدة الحصة 45 دقيقة"])
+    fill(t2.rows[FIRST_BIG + i].cells[0], g, 9)
 
 # ---------- ملحق: جدول الفاقد التعليمي لكل مسار ----------
 def _tbl_rtl(tb):
