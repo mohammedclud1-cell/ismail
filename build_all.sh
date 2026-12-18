@@ -14,6 +14,7 @@ cp docs/خطة_الدرس_*.docx site/lesson-plan.docx
 pdftoppm -r 80 -png -f 1 -l 1 -singlefile docs/خطة_الدرس_*.pdf docs/screens/15_plan
 rm -f dist/*.epub
 python3 build_epub.py "$BASE"
+python3 tools/book_to_word.py 2>/dev/null | grep saved
 python3 build_docs.py "$BASE"
 python3 organize.py "$BASE"
 (cd 12_التحكيم_الذاتي && pandoc تقرير_التحكيم_الذاتي.md -o تقرير_التحكيم_الذاتي.docx)

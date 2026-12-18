@@ -306,11 +306,13 @@ W(11, "المراجع_APA7.md", "# المصادر والمراجع (APA 7)\n\n" 
 for f in glob.glob(os.path.join(D[K[13]], "*")): os.remove(f)
 if EPUB: CP(EPUB, 13)
 for f in DOCS + PLAN: CP(f, 13)
+for f in sorted(glob.glob(os.path.join(ROOT, "docs", "الكتاب_*.docx"))): CP(f, 13); CP(f, 9)
 W(13, "اقرأني.md", f"""
 # ملفات التسليم النهائية (Blackboard)
 1. الكتاب الإلكتروني EPUB3: `{os.path.basename(EPUB) if EPUB else '—'}`
 2. ملف التوثيق Word + PDF
 3. خطة الدرس Word + PDF
+4. (إضافي) نسختا Word من الكتاب: كاملة بالنصوص والصور والروابط، ونصوص فقط بلا روابط ولا صور
 
 {"⚠️ هذه نسخة مسودة بروابط مؤقتة — لا تُسلَّم قبل إعادة البناء برابط النشر وإدراج اللقطات اليدوية." if (EPUB and "DRAFT" in EPUB) else "✅ مبنية برابط النشر: " + BASE}
 """)
