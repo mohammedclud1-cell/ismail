@@ -247,6 +247,9 @@ for key, ttl in [("low", "مسار الساحل (أقل من 25 درجة)"), ("m
         cells = tb.add_row().cells
         for c, v in zip(cells, row): fill(c, [v], 9)
 
+if BASE != "/":
+    import qr_links; qr_links.docx_table(d, BASE, "ملحق: جميع روابط الدرس ورموز QR", cols=5, img_cm=2.7)
+
 name = os.path.join(OUT, "خطة_الدرس_المادة_وقياسها_إسماعيل_القشار.docx")
 d.save(name); print("saved", name)
 subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", OUT, name], check=True, capture_output=True)

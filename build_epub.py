@@ -54,7 +54,7 @@ def say(text):
 pages = []  # (file, title, xhtml, props)
 F = {k: f"{i+1:02d}_{k}.xhtml" for i, k in enumerate(
     ["cover", "assignment", "lesson", "objective", "toc", "guide", "diagnostic", "test_link", "skills", "routing",
-     "path_low", "path_mid", "path_high", "transitions", "goal", "webar", "final_assess", "plan", "refs"])}
+     "path_low", "path_mid", "path_high", "transitions", "goal", "webar", "final_assess", "plan", "refs", "qr"])}
 
 def navbar():
     return (f'<div class="nav"><a href="{F["diagnostic"]}">🤿 الفحص</a> <a href="{F["routing"]}">🧭 التوجيه</a> <a href="{F["path_low"]}">🏖️ الساحل</a> '
@@ -115,7 +115,7 @@ TOC = [(F["cover"], "الغلاف", ""), (F["assignment"], "بيانات الت�
        (F["path_low"], "المسار المنخفض: الساحل", "🧒📘"), (F["path_mid"], "المسار المتوسط: الهِير", "🧒📘"), (F["path_high"], "المسار المرتفع: الأعماق", "🧒📘"),
        (F["transitions"], "روابط الانتقال بين المسارات والهدف", "🧒"), (F["goal"], "واجهة الهدف التعليمي", "🧒📘"),
        (F["webar"], "نشاط الواقع المعزز WebAR وإرشاداته", "🧒"), (F["final_assess"], "التقييم النهائي للهدف", "🧒📘"),
-       (F["plan"], "خطة الدرس", "📘"), (F["refs"], "المصادر والمراجع", "📘")]
+       (F["plan"], "خطة الدرس", "📘"), (F["refs"], "المصادر والمراجع", "📘"), (F["qr"], "ملحق: جميع روابط الدرس ورموز QR", "🧒📘")]
 P(F["toc"], "فهرس المحتويات", '<h1>📑 فهرس المحتويات</h1><p class="small">📘 صفحة أكاديمية • 🧒 صفحة التلميذ • اضغط أي عنوان للانتقال إليه.</p><ol class="toc">' +
   "".join(f'<li><a href="{f}">{E(t)}</a> <span class="k">{k}</span></li>' for f, t, k in TOC) + "</ol>", "")
 
@@ -226,7 +226,8 @@ P(F["transitions"], "روابط الانتقال", f'''
   ["🔍 لم أحقق الهدف بعد", f'<a href="{F["final_assess"]}">🧩 خطة الدعم</a>', f'<a href="{F["goal"]}">🛖 أعد جولة الدكان 360°</a>'],
   ["🤿 أريد إعادة الفحص", f'<a href="{F["diagnostic"]}">🤿 فحص الغوّاص</a>', f'<a href="{F["routing"]}">🧭 واجهة التوجيه</a>']])}
 <h2>🌐 روابط الأنشطة في موقع الرحلة</h2>
-{link("path1/", "🏖️ نشاط الساحل", "btn ghost")}{link("path2/", "⚓ نشاط الهِير", "btn ghost")}{link("path3/", "🐠 نشاط الأعماق", "btn ghost")}{link("goal360/", "🛖 دكان الطوّاش 360°", "btn ghost")}{link("goal/", "🔍 ميزان الطوّاش السحري (WebAR)", "btn ghost")}''', "stu")
+{link("path1/", "🏖️ نشاط الساحل", "btn ghost")}{link("path2/", "⚓ نشاط الهِير", "btn ghost")}{link("path3/", "🐠 نشاط الأعماق", "btn ghost")}{link("goal360/", "🛖 دكان الطوّاش 360°", "btn ghost")}{link("goal/", "🔍 ميزان الطوّاش السحري (WebAR)", "btn ghost")}
+<p><a class="btn" href="{F["qr"]}">📱 كل الروابط مع رموز QR</a></p>''', "stu")
 
 # 15) واجهة الهدف
 G = GOAL
@@ -296,6 +297,17 @@ P(F["plan"], "خطة الدرس", f'''
 P(F["refs"], "المصادر والمراجع",
   "<h1>📚 المصادر والمراجع (APA 7)</h1><ol class='refs'>" + "".join(f"<li>{E(r)}</li>" for r in REFERENCES) + "</ol>", "acad")
 
+# 20) ملحق: جميع الروابط ورموز QR
+import qr_links
+QR = qr_links.make(BASE)
+_qr_cells = [f'<td class="qr"><img src="../images/qr_{i+1:02d}.png" alt="رمز QR: {E(t)}"/><p class="qt">{ic} {E(t)}</p><p class="url" dir="ltr"><a href="{E(u)}">{E(u)}</a></p></td>' for i, (u, ic, t, _f) in enumerate(QR)]
+if len(_qr_cells) % 2: _qr_cells.append('<td class="qr"></td>')
+P(F["qr"], "جميع روابط الدرس ورموز QR", f'''
+<h1>📱 جميع روابط الدرس ورموز QR</h1>
+<p>وجّه كاميرا الجوال أو الجهاز اللوحي إلى الرمز لفتح النشاط مباشرة، أو اضغط الرابط تحته. الروابط كلها مجانية ولا تحتاج إلى تسجيل دخول.</p>
+<table class="qrt"><tbody>{"".join("<tr>" + _qr_cells[j] + _qr_cells[j+1] + "</tr>" for j in range(0, len(_qr_cells), 2))}</tbody></table>
+<div class="nav2"><a href="{F["toc"]}">📑 الفهرس</a> <a href="{F["transitions"]}">🔀 روابط الانتقال</a></div>''', "")
+
 TOC = [(f, t) for f, t, k in TOC]
 
 # ---------------- الملفات المساعدة ----------------
@@ -307,6 +319,10 @@ h1,h2,h3{font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;line-height:1.35}
 h1{color:#0B3C5D;font-size:1.6em;border-bottom:4px solid #4FB3BF;padding-bottom:.2em}
 h2{color:#1D7A8C;font-size:1.3em}h3{color:#0B3C5D;font-size:1.1em}
 table{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.9em}
+table.qrt td.qr{width:50%;text-align:center;vertical-align:top;padding:.6em;border:1px solid #cfe7ea;background:#fff}
+td.qr img{width:150px;max-width:90%;height:auto}
+td.qr .qt{font-weight:bold;margin:.3em 0 .1em}
+td.qr .url{font-size:.7em;word-break:break-all;margin:0}
 th{background:#1D7A8C;color:#fff;padding:.4em;border:1px solid #cfe7ea}
 td{border:1px solid #cfe7ea;padding:.4em;vertical-align:top}
 tr:nth-child(even) td{background:#f2fafb}
@@ -442,6 +458,7 @@ def build():
     for i, p in enumerate(book_imgs):
         im = Image.open(p).convert("RGB"); im.thumbnail((1200, 1600))
         im.save(os.path.join(tmp, f"OEBPS/images/book_{i+1}{os.path.splitext(p)[1]}"), quality=85)
+    for i, (_u, _ic, _t, f) in enumerate(QR): shutil.copy(f, os.path.join(tmp, f"OEBPS/images/qr_{i+1:02d}.png"))
     # OPF
     uid = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "dana-matter-tcit419-" + STUDENT["id"]))
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -459,6 +476,7 @@ def build():
     for i in range(len(AR_OBJECTS)): add(f"images/card_{i+1}.jpg", "image/jpeg", f"card{i+1}")
     for i, p in enumerate(book_imgs):
         ext = os.path.splitext(p)[1]; add(f"images/book_{i+1}{ext}", "image/png" if ext == ".png" else "image/jpeg", f"book{i+1}")
+    for i in range(len(QR)): add(f"images/qr_{i+1:02d}.png", "image/png", f"qr{i+1}")
     W("OEBPS/content.opf", f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="ar" dir="rtl">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">

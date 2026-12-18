@@ -31,7 +31,7 @@ for need, m in [(OBJECTIVE[:40], "الهدف"), ("محك تحقق الهدف", "
     res.append(ok(need in plan, "الخطة تتضمن: " + m))
 ep = sorted(glob.glob(R + "/dist/*.epub"), key=os.path.getmtime)[-1]; z = zipfile.ZipFile(ep)
 txt = "\n".join(z.read(n).decode("utf-8") for n in z.namelist() if n.endswith(".xhtml"))
-res.append(ok(len([n for n in z.namelist() if n.startswith("OEBPS/text/")]) == 19, "الكتاب: 19 صفحة وفق الترتيب المطلوب"))
+res.append(ok(len([n for n in z.namelist() if n.startswith("OEBPS/text/")]) == 20, "الكتاب: 20 صفحة (19 وفق الترتيب المطلوب + ملحق رموز QR)"))
 for need, m in [(html_ := OBJECTIVE[:40], "الهدف"), ("محك الحكم على تحقق الهدف", "المحك"), ("آلية دعم التلميذ", "آلية الدعم"), ("assess/low.html", "رابط تقييم المنخفض"), ("assess/goal.html", "رابط تقييم الهدف"), ("goal_demo.mp4", "الفيديو"), ("goal360/", "رابط الجولة 360°"), ("تطبيق TPACK على الاختبار التشخيصي", "TPACK التشخيص"), ("banner acad", "تمييز أكاديمي"), ("banner stu", "تمييز التلميذ"), ("APA 7", "المراجع")]:
     res.append(ok(need in txt, "الكتاب يتضمن: " + m))
 res.append(ok("مطابقة المحتوى مع كتاب الطالب" in txt and "book_1.jpg" in txt and len(BOOK_ALIGN) == 8, "الكتاب يتضمن مطابقة صفحات الدرس (ص 72–79) وصورها"))

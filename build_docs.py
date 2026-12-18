@@ -305,6 +305,8 @@ for url, what in [("", "الصفحة الرئيسة للرحلة"), ("diagnostic
    ("assess/goal.html", "تقييم الهدف ومحك تحققه وخطة الدعم"), ("lesson-plan.pdf", "خطة الدرس PDF")]:
     P("• " + what + ":", True); LTR(U(url))
 if GFORM: P("• الاختبار التشخيصي على Google Forms:", True); LTR(GFORM)
+if HAS:
+    import qr_links; qr_links.docx_table(d, BASE, "جميع روابط الدرس ورموز QR"); d.add_paragraph()
 if not HAS: P("ملاحظة: الروابط أعلاه ستُستبدل تلقائيًا برابط GitHub Pages الحقيقي عند إعادة البناء بالأمر: ./build_all.sh https://USER.github.io/REPO/", False, 10, "8A5A3B")
 
 # ---------------- 13 ----------------
