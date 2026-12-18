@@ -128,6 +128,9 @@ for _p in sorted(_g.glob(os.path.join(ROOT, "book_pages", "*.jpg")) + _g.glob(os
 H("2. الهدف التعليمي")
 P(OBJECTIVE, True)
 P("المستوى المعرفي: " + OBJECTIVE_LEVEL); P("المبرر: " + OBJECTIVE_WHY)
+P("الكفايات الرئيسة والفرعية (دليل الكفايات التعليمية — الصف الثالث):", True)
+T(["المادة", "الكفاية الرئيسة", "الكفاية الفرعية", "توظيفها في الدرس"], [[sj, mn, "\n".join(n + " " + t for n, t in sb), us] for sj, mn, sb, us in COMPETENCIES])
+P("المصدر: " + COMPETENCIES_SRC, size=9)
 T(["خاصية SMART", "تحققها"], SMART)
 P("محك الحكم على تحقق الهدف: " + G["criterion"]["rule"])
 
