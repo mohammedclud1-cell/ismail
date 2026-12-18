@@ -109,6 +109,22 @@ def build(full):
                     "--resource-path", EP], check=True)
     post(out, full); return out
 
+ORDER = {
+ "pPr": "pStyle keepNext keepLines pageBreakBefore framePr widowControl numPr suppressLineNumbers pBdr shd tabs suppressAutoHyphens kinsoku wordWrap overflowPunct topLinePunct autoSpaceDE autoSpaceDN bidi adjustRightInd snapToGrid spacing ind contextualSpacing mirrorIndents suppressOverlap jc textDirection textAlignment textboxTightWrap outlineLvl divId cnfStyle rPr sectPr pPrChange",
+ "rPr": "rStyle rFonts b bCs i iCs caps smallCaps strike dstrike outline shadow emboss imprint noProof snapToGrid vanish webHidden color spacing w kern position sz szCs highlight u effect bdr shd fitText vertAlign rtl cs em lang eastAsianLayout specVanish oMath",
+ "tblPr": "tblStyle tblpPr tblOverlap bidiVisual tblStyleRowBandSize tblStyleColBandSize tblW jc tblCellSpacing tblInd tblBorders shd tblLayout tblCellMar tblLook tblCaption tblDescription",
+ "tcPr": "cnfStyle tcW gridSpan hMerge vMerge tcBorders shd noWrap tcMar textDirection tcFitText vAlign hideMark"}
+def normalize(root):
+    from docx.oxml.ns import qn
+    for tag, seq in ORDER.items():
+        rank = {qn("w:" + n): i for i, n in enumerate(seq.split())}
+        for el in root.iter(qn("w:" + tag)):
+            kids = list(el); seen = {}
+            for k in kids: seen[k.tag] = k  # يُبقي آخر نسخة عند التكرار
+            keep = [k for k in kids if seen.get(k.tag) is k]
+            for k in kids: el.remove(k)
+            for k in sorted(keep, key=lambda k: rank.get(k.tag, 999)): el.append(k)
+
 def post(path, full):
     from docx import Document
     from docx.shared import Pt, Cm, RGBColor
@@ -179,6 +195,12 @@ def post(path, full):
             if jc.getparent() is None: ppr.append(jc)
             jc.set(qn("w:val"), "left")
             for r in p.iter(qn("w:rtl")): r.getparent().remove(r)
+    # سلامة البنية لبرنامج Word: لا صفوف فارغة، وترتيب العناصر حسب مواصفة OOXML
+    for tr in list(body.iter(qn("w:tr"))):
+        if tr.find(qn("w:tc")) is None: tr.getparent().remove(tr)
+    for tb in list(body.iter(qn("w:tbl"))):
+        if tb.find(qn("w:tr")) is None: tb.getparent().remove(tb)
+    normalize(d.element.body); normalize(d.styles.element)
     # عنوان الملف
     for p in d.paragraphs:
         if p.style.name == "Title": p.alignment = 1
