@@ -10,6 +10,8 @@ python3 build_site.py
 python3 tools/build_gas.py "$BASE"
 python3 build_plan.py "$TPL" "$BASE"
 cp docs/خطة_الدرس_*.pdf site/lesson-plan.pdf
+cp docs/خطة_الدرس_*.docx site/lesson-plan.docx
+pdftoppm -r 80 -png -f 1 -l 1 -singlefile docs/خطة_الدرس_*.pdf docs/screens/15_plan
 rm -f dist/*.epub
 python3 build_epub.py "$BASE"
 python3 build_docs.py "$BASE"

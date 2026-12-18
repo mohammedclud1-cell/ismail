@@ -305,5 +305,8 @@ if BASE != "/":
 
 name = os.path.join(OUT, "خطة_الدرس_المادة_وقياسها_إسماعيل_القشار.docx")
 d.save(name); print("saved", name)
+APPROVED = os.path.join(ROOT, "approved_plan", "خطة_الدرس_المعتمدة_من_الطالب.docx")
+if os.path.exists(APPROVED):  # النسخة التي راجعها الطالب وعدّلها واعتمدها هي المسلَّمة
+    import shutil; shutil.copy(APPROVED, name); print("using approved plan", APPROVED)
 subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", OUT, name], check=True, capture_output=True)
 print("pdf done")
